@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia dos voluntários</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+/* VOICE: guia de festa infantil, alegre mas prático: voluntário lê em pé e acha a resposta em segundos
+   IDEA: um caderno de páginas A4 em pé, estilo infográfico natalino da referência do Arthur: faixas, pílulas e ilustrações
+   PICTURE: cada página tem um desenho da dinâmica acontecendo (roda, estações, árvores, fila do Kinect, cadeiras)
+   COLOUR and TYPE: vermelho natalino e verde pinheiro sobre creme, dourado de acento; Oswald nos títulos, Nunito no texto
+   LAYOUT: abas no topo na tela (uma aba por dinâmica); na impressão saem todas as páginas, uma por folha */
+:root{color-scheme:light dark;--bg:light-dark(#e9e2d6,#15110e);--ink:light-dark(#2a1f1a,#f3ece4);--muted:light-dark(#6d5f57,#b9aca2);--tab:light-dark(#fff,#2a221d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.bar{position:sticky;top:0;z-index:10;background:var(--bg);padding:14px max(4vw,12px) 10px;border-bottom:1px solid color-mix(in srgb,var(--ink) 12%,transparent)}
+.bar h1{font:600 22px/1.1 Oswald,sans-serif;margin:0 0 10px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent);background:var(--tab);color:var(--ink);font:700 15px Nunito,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:#c8102e;border-color:#c8102e;color:#fff}
+.tabs button:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:20px max(4vw,12px) 48px}
+.tab{display:none}.tab.on{display:block}
+.fit{position:relative;width:100%;margin-bottom:22px}
+.page{width:210mm;height:297mm;background:#fbf5ea;color:#2a1f1a;position:absolute;top:0;left:0;transform-origin:0 0;overflow:hidden;box-shadow:0 12px 36px rgba(0,0,0,.2);font-size:9.4pt;line-height:1.4;display:flex;flex-direction:column}
+.hero{flex:none;background:#c8102e;color:#fff;padding:7.5mm 12mm 6mm;position:relative;overflow:hidden}
+.hero.g{background:#0f5132}
+.hero h2{font:700 27pt/1 Oswald,sans-serif;margin:0;text-transform:uppercase;position:relative}
+.hero p{max-width:150mm;margin:2mm 0 0;font-weight:700;font-size:10.5pt;position:relative;color:#ffe08a}
+.hero .deco{position:absolute;inset:0;width:100%;height:100%}
+.body{padding:6mm 12mm 8mm;display:flex;flex-direction:column;gap:4.2mm;flex:1}
+.pill{align-self:flex-start;background:#0f5132;color:#fff;border-radius:6mm;padding:1.3mm 6mm;font:600 13pt/1.1 Oswald,sans-serif;text-transform:uppercase;display:flex;gap:2.5mm;align-items:center}
+.pill.r{background:#c8102e}
+.pill::before{content:"✦";color:#f2b705;font-size:10pt}
+.card{background:#fff;border-radius:4mm;padding:3.5mm 4.5mm;box-shadow:0 .6mm 0 rgba(42,31,26,.08)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:3.5mm}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm}
+h3{font:600 11.5pt/1.15 Oswald,sans-serif;margin:0 0 1.2mm;color:#c8102e;text-transform:uppercase}
+h3.gr{color:#0f5132}
+p{margin:0}ul,ol{margin:0;padding-left:4.5mm}li{margin:.7mm 0}
+.muted{color:#6d5f57}
+.small{font-size:8.3pt}
+.dot{display:inline-block;width:2.8mm;height:2.8mm;border-radius:50%;vertical-align:-.3mm;margin-left:1mm}
+.team{border-radius:3.5mm;color:#fff;padding:2.5mm 3mm;display:flex;flex-direction:column;gap:.6mm}
+.team b{font:600 11pt Oswald,sans-serif;text-transform:uppercase}
+.team span{font-size:8.2pt;opacity:.95}
+.rodada{display:grid;grid-template-columns:20mm 1fr;gap:3mm;align-items:center;padding:2.6mm 4mm}
+.rodada .n{background:#c8102e;color:#fff;border-radius:3mm;text-align:center;padding:2mm 0;font:700 9pt/1.1 Oswald,sans-serif;text-transform:uppercase}
+.rodada .n big{display:block;font-size:20pt;line-height:1}
+.rodada.g .n{background:#0f5132}.rodada.y .n{background:#b07d00}
+.tl{display:grid;grid-template-columns:17mm 1fr 24mm;border-radius:4mm;overflow:hidden;background:#fff}
+.tl>div{padding:1.25mm 2.5mm;border-bottom:.3mm solid #efe6da}
+.tl .t{font:700 10pt Oswald,sans-serif;color:#c8102e;white-space:nowrap}
+.tl .w{font-size:8pt;font-weight:800;color:#6d5f57;text-align:right}
+.tl .x{background:#fdf1dc}
+.tl b{font-family:Oswald,sans-serif;font-weight:600;font-size:10pt}
+.tag{display:inline-block;border-radius:1.6mm;padding:.2mm 1.8mm;font:800 7.5pt Nunito,sans-serif;color:#fff;white-space:nowrap;vertical-align:1px}
+.pal{background:#c8102e}.are{background:#0f5132}.sal{background:#3a4a9f}.tod{background:#b07d00}
+.ta{background:#7a4a2a}.tb{background:#5b6bbf}
+table.pts{width:100%;border-collapse:collapse;background:#fff;border-radius:4mm;overflow:hidden;font-size:8.8pt}
+table.pts th{background:#0f5132;color:#fff;font:600 9pt Oswald,sans-serif;text-transform:uppercase;text-align:left;padding:1.4mm 2.5mm}
+table.pts td{padding:1.2mm 2.5mm;border-top:.3mm solid #efe6da;vertical-align:top}
+table.pts td:last-child,table.pts th:last-child{text-align:right;white-space:nowrap}
+.role{display:grid;grid-template-columns:10mm 1fr;gap:2.5mm;align-items:start;padding:2.6mm 3.5mm}
+.role svg{width:10mm;height:10mm}
+.role b{font:600 10pt/1.15 Oswald,sans-serif;text-transform:uppercase;color:#0f5132;display:block}
+.role .nm{display:block;margin-top:.6mm;font-size:8pt;color:#6d5f57}
+.role .nm i{display:inline-block;width:26mm;border-bottom:.3mm solid #b9aca2;margin-left:1mm}
+.meta{display:flex;flex-wrap:wrap;gap:2mm}
+.meta span{background:#fff;border-radius:3mm;padding:1.3mm 3mm;font-weight:700;font-size:8.6pt}
+.meta span em{font-style:normal;color:#c8102e}
+.fig{background:#fff;border-radius:4mm;display:flex;align-items:center;justify-content:center;padding:2mm}
+.fig svg{width:100%;height:auto;display:block}
+.lead{font-size:11pt;line-height:1.45}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:1.8mm}
+.steps li{counter-increment:s;position:relative;padding-left:8mm;margin:0}
+.steps li::before{position:absolute;left:0;top:.2mm;content:counter(s);background:#c8102e;color:#fff;border-radius:50%;width:6mm;height:6mm;display:grid;place-items:center;font:700 9pt Oswald,sans-serif}
+.score{background:#fdf1dc;border-radius:4mm;padding:3.5mm 4.5mm}
+.score big{font:700 18pt/1 Oswald,sans-serif;color:#c8102e}
+.warn{background:#fde8eb;border-radius:4mm;padding:3.5mm 4.5mm}
+.lane{display:grid;grid-template-columns:13mm 1fr 1fr;gap:1.1mm;font-size:8.6pt}
+.lane .lh{font:600 9pt Oswald,sans-serif;color:#fff;border-radius:2mm;padding:1mm 2.5mm;text-align:center}
+.lane .lh:first-child{background:none}
+.lane .t{font:700 9.5pt Oswald,sans-serif;color:#c8102e;align-self:center;white-space:nowrap}
+.lane .sp{grid-column:2 / -1;background:#fff;border-radius:2mm;padding:1mm 3mm}
+.lane .sw{background:#fdf1dc;font-weight:700;color:#7a5600}
+.lane .rh{grid-column:1 / -1;background:#c8102e;color:#fff;border-radius:2mm;padding:1mm 3mm;font:600 9.5pt Oswald,sans-serif;text-transform:uppercase;margin-top:1mm}
+.lane .rh.g{background:#0f5132}.lane .rh.y{background:#b07d00}
+.lane .c{border-radius:2mm;padding:1.3mm 3mm;display:flex;justify-content:space-between;align-items:center;gap:2mm}
+.lane .c b{font:600 10.5pt Oswald,sans-serif}
+.lane .p{background:#fde8eb}.lane .a{background:#e7f3ec}.lane .s{background:#e6e9f7}.lane .c b small{font:700 7.4pt Nunito,sans-serif;color:#3a4a9f;display:block}
+.lane .off{background:repeating-linear-gradient(45deg,#f6efe5 0 2mm,#efe6da 2mm 4mm);color:#9a8b80;justify-content:center;font-weight:700}
+.who{display:flex;align-items:center;gap:1mm;font-weight:800;font-size:8pt;white-space:nowrap}
+.who i{width:2.6mm;height:2.6mm;border-radius:50%;display:inline-block}
+table.where{width:100%;border-collapse:separate;border-spacing:1mm;font-size:8pt;background:#fff;border-radius:4mm;padding:1mm}
+table.where th{font:600 8.4pt/1.1 Oswald,sans-serif;text-transform:uppercase;color:#6d5f57;padding:1mm;text-align:center}
+table.where th small{display:block;font:700 7.4pt Nunito,sans-serif;color:#c8102e;text-transform:none}
+table.where td{border-radius:1.6mm;text-align:center;padding:1.2mm .5mm;font-weight:800;color:#fff}
+table.where td.n{background:none;color:#2a1f1a;text-align:left;font:600 8.6pt/1.15 Oswald,sans-serif;text-transform:uppercase}
+table.where td.P{background:#c8102e}table.where td.A{background:#0f5132}table.where td.S{background:#3a4a9f}table.where td.Q{background:#b07d00}table.where td.N{background:#7a4a2a}
+.rc{background:#fff;border-radius:4mm;padding:2.6mm 3.4mm;border-top:1.6mm solid var(--c)}
+.rc .hd{display:flex;align-items:center;gap:2mm;margin-bottom:1.2mm}
+.rc .hd svg{width:9mm;height:9mm;flex:none}
+.rc .hd b{font:600 9.8pt/1.1 Oswald,sans-serif;text-transform:uppercase;color:#2a1f1a;display:block}
+.rc .hd span{font-size:7.6pt;color:#6d5f57}
+.rc dl{margin:0;display:grid;grid-template-columns:17mm 1fr;gap:.8mm 2mm;font-size:8.4pt;line-height:1.3}
+.rc dt{font:700 8pt/1.3 Nunito,sans-serif;color:var(--c)}
+.rc dd{margin:0}
+.foot{margin-top:auto;display:flex;justify-content:space-between;font-size:7.5pt;color:#9a8b80}
+.note{max-width:900px;margin:0 auto;padding:0 max(4vw,12px) 40px;color:var(--muted);font-size:14px}
+@page{size:A4 portrait;margin:0}
+@media print{
+  body{background:#fff}.bar,.note{display:none}.wrap{padding:0;max-width:none}
+  .tab{display:block !important}.fit{height:auto !important;margin:0;break-after:page}
+  .page{position:static;transform:none !important;box-shadow:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+:root{--X:#d62839;--Y:#1f8a4c}
+.tx{background:var(--X)}.ty{background:var(--Y)}
+.sal{background:#3a4a9f}.bib{background:#7a4a2a}.qua{background:#b07d00}
+/* mapa animado */
+.live{background:var(--tab);border-radius:18px;padding:16px;margin-bottom:24px;box-shadow:0 8px 28px rgba(0,0,0,.12)}
+.live h2{font:600 22px/1.15 Oswald,sans-serif;margin:0 0 4px}
+.live>p{margin:0 0 12px;color:var(--muted);font-size:15px}
+.steps-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.steps-nav button{flex:none;min-height:44px;border-radius:12px;border:1.5px solid color-mix(in srgb,var(--ink) 16%,transparent);background:transparent;color:var(--ink);font:700 13px/1.15 Nunito,sans-serif;padding:4px 12px;cursor:pointer;text-align:left}
+.steps-nav button small{display:block;font-weight:800;color:#c8102e;font-size:11px}
+.steps-nav button[aria-current=true]{background:#0f5132;border-color:#0f5132;color:#fff}
+.steps-nav button[aria-current=true] small{color:#ffe08a}
+.steps-nav button:focus-visible,.ctl button:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.mapbox{background:#fbf5ea;border-radius:14px;padding:6px}
+.mapbox svg{width:100%;height:auto;display:block}
+.cap{display:flex;flex-direction:column;gap:10px}
+.cap .when{font:700 28px/1 Oswald,sans-serif;color:#c8102e}
+.cap h3{font:600 20px/1.15 Oswald,sans-serif;margin:0;color:var(--ink);text-transform:none}
+.cap p{margin:0;font-size:15px}
+
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.ctl button{min-height:44px;padding:0 16px;border-radius:22px;border:0;font:800 15px Nunito,sans-serif;cursor:pointer;background:#c8102e;color:#fff}
+.ctl button.sec{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px}
+.legend b.m{display:inline-block;width:14px;height:14px;border-radius:3px;background:#6b3fa0;vertical-align:-2px;margin-right:4px}
+/* animação */
+.ent .bob{transform-box:fill-box;transform-origin:center}
+.ent.dance .bob{animation:bounce .45s ease-in-out infinite alternate}
+.ent.wrap .bob{animation:wig .35s ease-in-out infinite alternate}
+.ent.mum circle{fill:#fff;stroke-dasharray:3 2}
+.ent.mum text{fill:#6d5f57}
+@keyframes bounce{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+@keyframes wig{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+.bub{opacity:0;transition:opacity .25s;pointer-events:none}
+.bub.on{opacity:1}
+.envlab{transition:opacity .35s}
+#hl rect{transition:opacity .4s}
+.beats{margin:0;padding-left:20px;font-size:14.5px;display:grid;gap:4px}
+.beats li{color:var(--muted);transition:color .2s}
+.beats li.now{color:var(--ink);font-weight:800}
+.beats li.done{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.ent .bob{animation:none !important}}
+
+@media(max-width:760px){.stage{grid-template-columns:1fr}}
+@media print{.live{display:none}}
+/* páginas */
+.lane3{display:grid;grid-template-columns:12mm repeat(3,1fr);gap:1mm;font-size:8.3pt}
+.lane3 .lh{font:600 8.6pt Oswald,sans-serif;color:#fff;border-radius:2mm;padding:1mm 2mm;text-align:center}
+.lane3 .lh:first-child{background:none}
+.lane3 .t{font:700 9.2pt Oswald,sans-serif;color:#c8102e;align-self:center;white-space:nowrap}
+.lane3 .sp{grid-column:2 / -1;background:#fff;border-radius:2mm;padding:1mm 2.6mm}
+.lane3 .sw{background:#fdf1dc;font-weight:700;color:#7a5600}
+.lane3 .rh{grid-column:1 / -1;color:#fff;border-radius:2mm;padding:.9mm 2.6mm;font:600 9pt Oswald,sans-serif;text-transform:uppercase;margin-top:.8mm;background:#c8102e}
+.lane3 .rh.g{background:#0f5132}
+.lane3 .c{border-radius:2mm;padding:1.1mm 2.4mm}
+.lane3 .c b{font:600 9.8pt/1.1 Oswald,sans-serif;display:block}
+.lane3 .c span{font-size:7.6pt;font-weight:800;color:#5b4d45}
+.lane3 .q{background:#fdf1dc}.lane3 .s{background:#e6e9f7}.lane3 .b{background:#f3e6da}
+.lane3 .off{background:repeating-linear-gradient(45deg,#f6efe5 0 2mm,#efe6da 2mm 4mm);color:#9a8b80;font-weight:700;font-size:7.6pt;display:flex;align-items:center;justify-content:center;text-align:center}
+.mx{width:100%;border-collapse:separate;border-spacing:.8mm;font-size:7pt;line-height:1.2;background:#fff;border-radius:4mm;padding:1mm}
+.mx th{font:600 7.6pt/1.1 Oswald,sans-serif;text-transform:uppercase;color:#6d5f57;padding:.8mm;text-align:center}
+.mx th small{display:block;font:800 6.8pt Nunito,sans-serif;color:#c8102e;text-transform:none}
+.mx td{border-radius:1.4mm;text-align:center;padding:1mm .4mm;color:#fff;font-weight:800}
+.mx td em{display:block;font-style:normal;font-weight:600;opacity:.92}
+.mx td.n{background:none;color:#2a1f1a;text-align:left;font:600 8pt/1.15 Oswald,sans-serif;text-transform:uppercase}
+.mx td.n span{display:block;font:700 6.8pt Nunito,sans-serif;color:#6d5f57;text-transform:none}
+.rc{background:#fff;border-radius:4mm;padding:2.6mm 3.4mm;border-top:1.6mm solid var(--c)}
+.rc .hd{display:flex;align-items:center;gap:2mm;margin-bottom:1.2mm}
+.rc .hd svg{width:9mm;height:9mm;flex:none}
+.rc .hd b{font:600 9.8pt/1.1 Oswald,sans-serif;text-transform:uppercase;color:#2a1f1a;display:block}
+.rc .hd span{font-size:7.6pt;color:#6d5f57}
+.rc dl{margin:0;display:grid;grid-template-columns:17mm 1fr;gap:.8mm 2mm;font-size:8.3pt;line-height:1.3}
+.rc dt{font:700 8pt/1.3 Nunito,sans-serif;color:var(--c)}
+.rc dd{margin:0}
+.dot{display:inline-block;width:2.8mm;height:2.8mm;border-radius:50%;vertical-align:-.3mm;margin:0 .6mm}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="kid" viewBox="0 0 40 60"><ellipse cx="20" cy="58" rx="11" ry="2" fill="#000" opacity=".12"/><path d="M14 44 L12 57 M26 44 L28 57" stroke="#3b2b22" stroke-width="4" stroke-linecap="round"/><path d="M9 44 Q8 26 20 24 Q32 26 31 44Z" fill="currentColor"/><circle cx="20" cy="15" r="9" fill="#f2c9a5"/><path d="M11 14 Q12 4 20 5 Q29 5 29 14 Q25 9 20 10 Q15 9 11 14Z" fill="#5a3a24"/><circle cx="17" cy="16" r="1.2" fill="#2a1f1a"/><circle cx="23" cy="16" r="1.2" fill="#2a1f1a"/><path d="M17.5 19.5 Q20 21.5 22.5 19.5" stroke="#2a1f1a" stroke-width="1" fill="none"/></symbol>
+    <symbol id="mummy" viewBox="0 0 40 60"><ellipse cx="20" cy="58" rx="11" ry="2" fill="#000" opacity=".12"/><path d="M14 44 L13 57 M26 44 L27 57" stroke="#f4f1ea" stroke-width="5" stroke-linecap="round"/><path d="M9 44 Q8 26 20 24 Q32 26 31 44Z" fill="#fff" stroke="#d9d2c5"/><g stroke="#d9d2c5" stroke-width="1.2" fill="none"><path d="M9 30 Q20 34 31 28"/><path d="M9 36 Q20 40 31 34"/><path d="M9 42 Q20 45 31 40"/></g><circle cx="20" cy="15" r="9" fill="#f2c9a5"/><path d="M11 14 Q12 4 20 5 Q29 5 29 14 Q25 9 20 10 Q15 9 11 14Z" fill="#5a3a24"/><circle cx="17" cy="16" r="1.2" fill="#2a1f1a"/><circle cx="23" cy="16" r="1.2" fill="#2a1f1a"/><ellipse cx="20" cy="20" rx="2" ry="1.5" fill="#2a1f1a"/></symbol>
+    <symbol id="tree" viewBox="0 0 40 50"><path d="M20 3 L35 40 H5Z" fill="#2a9d4b"/><path d="M20 3 L5 40 H14Z" fill="#1f7f3c"/><rect x="17" y="40" width="6" height="7" fill="#7a4a2a"/><g fill="none" stroke="#fff" stroke-width="1" stroke-dasharray="1.6 1.2"><circle cx="20" cy="17" r="2.6"/><circle cx="15" cy="27" r="2.6"/><circle cx="25" cy="27" r="2.6"/><circle cx="12" cy="35" r="2.6"/><circle cx="20" cy="35" r="2.6"/><circle cx="28" cy="35" r="2.6"/></g><path d="M20 0 l1.6 3.2 3.5.5 -2.5 2.4.6 3.5 -3.2-1.7 -3.2 1.7.6-3.5 -2.5-2.4 3.5-.5z" fill="none" stroke="#f2b705" stroke-width="1" stroke-dasharray="1.4 1"/></symbol>
+    <symbol id="hat" viewBox="0 0 40 34"><path d="M6 26 Q10 6 26 4 Q36 6 34 16 Q31 12 27 13 Q24 20 30 26Z" fill="#c8102e"/><rect x="4" y="24" width="28" height="8" rx="4" fill="#fff" stroke="#eadfd4"/><circle cx="34" cy="17" r="4.5" fill="#fff" stroke="#eadfd4"/></symbol>
+    <symbol id="star" viewBox="0 0 20 20"><path d="M10 0 l2.9 6.2 6.8.8 -5 4.7 1.3 6.7 -6-3.4 -6 3.4 1.3-6.7 -5-4.7 6.8-.8z"/></symbol>
+    <symbol id="floor" viewBox="0 0 900 640">
+      <rect x="70" y="40" width="700" height="300" rx="18" fill="#e3b27a"/>
+      <rect x="86" y="56" width="668" height="268" rx="6" fill="none" stroke="#fff" stroke-width="3"/>
+      <circle cx="420" cy="190" r="40" fill="none" stroke="#fff" stroke-width="3"/>
+      <rect x="300" y="44" width="240" height="56" rx="10" fill="#b98ad9" opacity=".55"/>
+      <text x="420" y="78" font-family="Oswald, sans-serif" font-weight="600" font-size="17" fill="#4a2370" text-anchor="middle">FRENTE · QUEM APRESENTA</text>
+      <text x="120" y="320" font-family="Oswald, sans-serif" font-weight="700" font-size="26" fill="#8a5a2b" opacity=".75">QUADRA</text>
+      <rect x="360" y="340" width="56" height="270" fill="#d8d2c8"/>
+      <text x="388" y="470" font-family="Nunito, sans-serif" font-weight="800" font-size="12" fill="#7d7468" text-anchor="middle" transform="rotate(-90 388 470)">CORREDOR</text>
+      <rect x="36" y="462" width="324" height="148" rx="10" fill="#dfe3f5" stroke="#3a4a9f" stroke-width="3"/>
+      <rect x="44" y="498" width="12" height="70" rx="3" fill="#222"/><rect x="47" y="502" width="6" height="62" fill="#5ab0ff"/>
+      <text x="200" y="628" font-family="Oswald, sans-serif" font-weight="700" font-size="20" fill="#3a4a9f" text-anchor="middle">SALA · TV e Xbox</text>
+      <rect x="416" y="512" width="294" height="98" rx="10" fill="#f1e2d0" stroke="#7a4a2a" stroke-width="3"/>
+      <g fill="#b07a4f"><rect x="690" y="522" width="12" height="78" rx="2"/></g>
+      <text x="563" y="628" font-family="Oswald, sans-serif" font-weight="700" font-size="20" fill="#7a4a2a" text-anchor="middle">BIBLIOTECA</text>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="bar">
+  <h1>Guia dos voluntários · Natal no Abrigo</h1>
+  <div class="tabs" role="tablist" id="tabs"></div>
+</div>
+
+<main class="wrap">
+
+<!-- ============ VISÃO GERAL ============ -->
+<section class="tab" id="visao-geral" data-label="Visão geral">
+
+<div class="live" aria-label="Mapa animado da festa">
+  <h2>Veja a festa acontecer</h2>
+  <p>Clique em cada momento para ver as crianças e os monitores se movendo. Cada bolinha é uma criança: a cor é o time e o número é o grupo. As placas mostram a atividade de cada espaço.</p>
+  <div class="steps-nav" id="stepnav"></div>
+  <div class="stage">
+    <div class="mapbox"><svg viewBox="0 0 900 640" id="map" role="img" aria-label="Planta com Quadra, corredor, Sala e Biblioteca">
+      <use href="#floor" width="900" height="640"/>
+      <g id="hl"></g><g id="trees"></g><g id="pieces"></g><g id="ents"></g><g id="fxl"></g><g id="labels"></g>
+    </svg></div>
+    <div class="cap">
+      <div class="when" id="capWhen"></div>
+      <h3 id="capTitle"></h3>
+      <p id="capText"></p>
+      <ol id="capList" class="beats"></ol>
+      <div class="ctl"><button type="button" class="sec" id="prev">← Anterior</button><button type="button" id="next">Próximo →</button><button type="button" class="sec" id="again">↻ Repetir</button><button type="button" class="sec" id="play">▶ Ver tudo</button></div>
+      <div class="legend"><span><i style="background:var(--X)"></i>Time X</span><span><i style="background:var(--Y)"></i>Time Y</span><span><b class="m"></b>Monitor (X1, Y1 do Grupo 1 · X2, Y2 do Grupo 2)</span><span><i style="background:#b07d00;border-radius:3px"></i>Coordenador</span><span><i style="background:#3a4a9f;border-radius:3px"></i>Luiz</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="fit"><article class="page">
+  <header class="hero" style="padding-block:7mm 5.5mm">
+    <svg class="deco" viewBox="0 0 800 130" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <g fill="#f2b705" opacity=".9"><use href="#star" x="560" y="16" width="16" height="16"/><use href="#star" x="760" y="80" width="12" height="12"/><use href="#star" x="600" y="92" width="10" height="10"/></g>
+      <use href="#tree" x="660" y="10" width="92" height="115"/>
+    </svg>
+    <h2 style="font-size:25pt">Guia do voluntário</h2>
+    <p>Natal no Abrigo · Code Club · sábado, 05/12 · 2 horas · 29 crianças · 2 times · 6 voluntários</p>
+  </header>
+  <div class="body" style="gap:3mm;padding-top:5mm">
+    <div class="pill">Como a festa funciona</div>
+    <div class="grid2" style="grid-template-columns:58mm 1fr;gap:3mm">
+      <div class="card" style="padding:2mm;display:flex;align-items:center"><svg viewBox="0 0 900 640" aria-label="Planta: Quadra em cima, corredor no meio, Sala à esquerda e Biblioteca à direita"><use href="#floor" width="900" height="640"/></svg></div>
+      <div style="display:grid;gap:2.2mm">
+        <div class="card small"><h3>1 · Roda, times e grupos</h3><p>Na roda, as crianças contam alternado: uma para o <b style="color:var(--X)">Time X</b>, a próxima para o <b style="color:var(--Y)">Time Y</b>. Cada time se divide ao meio em <b>Grupo 1</b> e <b>Grupo 2</b>. Cada grupo tem 2 monitores, um de cada time.</p></div>
+        <div class="card small"><h3>2 · Chamada e troca</h3><p>O monitor e o auxiliar do Grupo 2 <b>chamam o grupo e descem em fila para a Sala</b>. Na troca, <b>a Sala sobe primeiro</b> e só depois quem está na quadra desce.</p></div>
+        <div class="card small"><h3>3 · Just Dance em ondas</h3><p>Na Rodada 2, a <b>Mímica acontece na quadra</b> com quase todo mundo, e o Just Dance recebe <b>ondas de até 8 crianças</b> (4 do X e 4 do Y) que vão revezando.</p></div>
+      </div>
+    </div>
+
+    <div class="pill r">Cronograma · onde está cada grupo</div>
+    <div class="lane3">
+      <div class="lh"></div><div class="lh qua">QUADRA</div><div class="lh sal">SALA · TV</div><div class="lh bib">BIBLIOTECA</div>
+      <div class="t">0:00</div><div class="sp"><b>Abertura na quadra</b> · boas-vindas, monitores, combinados, recompensas e como vai ser a festa</div>
+      <div class="t">0:15</div><div class="sp"><b>Divisão na roda e chamada</b> · Times X e Y, Grupos 1 e 2. O Grupo 2 desce em fila com os seus monitores</div>
+      <div class="rh">Rodada 1 · Múmia e Batata Quente</div>
+      <div class="t">0:20</div><div class="c q"><b>Múmia</b><span>Grupo 1</span></div><div class="c s"><b>Batata Quente</b><span>Grupo 2</span></div><div class="c off">livre</div>
+      <div class="t">0:33</div><div class="sp sw">⇄ Troca: o Grupo 2 sobe primeiro da Sala para a quadra. Depois o Grupo 1 desce para a Sala</div>
+      <div class="t">0:36</div><div class="c q"><b>Múmia</b><span>Grupo 2</span></div><div class="c s"><b>Batata Quente</b><span>Grupo 1</span></div><div class="c off">livre</div>
+      <div class="t">0:49</div><div class="sp"><b>Volta e água na quadra</b> · todos juntos, placar parcial e formação das 4 ondas do Just Dance</div>
+      <div class="rh g">Rodada 2 · Mímica na quadra e Just Dance em ondas</div>
+      <div class="t">0:55</div><div class="c q"><b>Mímica</b><span>todos, menos a onda</span></div><div class="c s"><b>Just Dance</b><span>onda de até 8</span></div><div class="c off">livre</div>
+      <div class="t"></div><div class="sp sw">Ondas: 0:55 onda 1 · 1:03 onda 2 · 1:11 onda 3 · 1:19 onda 4. A onda da Sala sobe primeiro e só depois a próxima desce</div>
+      <div class="t">1:27</div><div class="c off">coordenador e Luiz escondem as peças</div><div class="c s"><b>Água</b><span>Grupo 1</span></div><div class="c b"><b>Água</b><span>Grupo 2</span></div>
+      <div class="rh">Grande final</div>
+      <div class="t">1:35</div><div class="sp"><b>Caça aos Presentes na quadra</b> · todos sobem e o Time X disputa com o Time Y quem completa as suas árvores primeiro</div>
+      <div class="t">1:50</div><div class="sp"><b>Encerramento</b> · placar final, premiação e foto</div>
+    </div>
+    <div class="foot"><span>0:00 é o horário de início · Papai Noel e lanche: a confirmar</span><span>Visão geral</span></div>
+  </div>
+</article></div>
+</section>
+
+<!-- ============ EQUIPE ============ -->
+<section class="tab" id="equipe" data-label="Equipe">
+<div class="fit"><article class="page">
+  <header class="hero g" style="padding-block:7mm 5.5mm">
+    <h2 style="font-size:24pt">Quem faz o quê</h2>
+    <p>4 monitores (um de cada time em cada grupo), o coordenador e o Luiz. Ache seu nome e siga a linha.</p>
+  </header>
+  <div class="body" style="gap:3mm;padding-top:5mm">
+    <div class="pill">Onde cada um está</div>
+    <table class="mx" id="mx"></table>
+    <div class="card small"><b style="color:#c8102e">Regra dos monitores:</b> na Rodada 1 cada monitor anda com o seu grupo. Na <b>1ª parte quem explica é o monitor do Time X</b> e o do Y ajuda. Na <b>2ª parte, inverte</b>. Na Rodada 2 cada um tem um <b>posto fixo</b>: X1 no Just Dance, Y2 levando as ondas, X2 e Y1 na Mímica.</div>
+    <div class="pill r">Coordenação</div>
+    <div id="roles-c" style="display:grid;gap:2.6mm"></div>
+    <div class="foot"><span>Continua na próxima página: os 4 monitores</span><span>Equipe</span></div>
+  </div>
+</article></div>
+<div class="fit"><article class="page">
+  <header class="hero" style="padding-block:7mm 5.5mm">
+    <h2 style="font-size:24pt">Os 4 monitores</h2>
+    <p>Um monitor de cada time em cada grupo. Vocês andam junto com o grupo.</p>
+  </header>
+  <div class="body" style="gap:2.6mm;padding-top:5mm">
+    <div class="grid2" id="roles-m" style="gap:2.6mm"></div>
+    <div class="score small"><h3>Nas trocas</h3><ul>
+      <li><b>Chamada (0:18):</b> o monitor X2 chama "Grupo 2, comigo!" e vai na frente. O auxiliar Y2 fecha a fila. O Grupo 1 fica na quadra.</li>
+      <li><b>Rodada 1 (0:33):</b> o Grupo 2 sobe primeiro da Sala. Só quando ele chegar à quadra, o Grupo 1 desce. Ninguém se cruza no corredor.</li>
+      <li><b>Ondas do Just Dance:</b> a onda da Sala sobe primeiro com o Y2. Só depois a próxima desce.</li>
+      <li>Antes de sair, contem as crianças do grupo. Contem de novo ao chegar.</li>
+    </ul></div>
+    <div class="foot"><span>Na Caça, cada monitor fica numa árvore do seu time</span><span>Equipe</span></div>
+  </div>
+</article></div>
+</section>
+
+<!-- ============ PONTUAÇÃO ============ -->
+<section class="tab" id="pontuacao" data-label="Pontuação">
+<div class="fit"><article class="page">
+  <header class="hero" style="padding-block:7mm 5.5mm">
+    <h2 style="font-size:24pt">Pontuação e combinados</h2>
+    <p>Time X contra Time Y. Cada bateria tem um ganhador: ganhou, leva 1 ponto.</p>
+  </header>
+  <div class="body" style="gap:3.4mm">
+    <div class="pill r">Como ganha ponto</div>
+    <div class="grid3">
+      <div class="score"><big>1</big><p class="small"><b>ponto</b> para o time que ganhar cada bateria. Quem não ganhou não leva nada.</p></div>
+      <div class="score"><big>7</big><p class="small"><b>pontos em disputa:</b> Múmia e Batata Quente valem 2 cada (uma por grupo), mais Just Dance, Mímica e Caça.</p></div>
+      <div class="score"><big>4</big><p class="small"><b>pontos ganham</b> a festa. Com 7 pontos, nunca dá empate.</p></div>
+    </div>
+    <table class="pts">
+      <thead><tr><th>Atividade</th><th>Onde</th><th>Baterias</th><th>Quem ganha a bateria</th></tr></thead>
+      <tbody>
+        <tr><td><b>Múmia</b></td><td>Quadra</td><td>2, uma por grupo</td><td>Quem vencer 2 de 3 partidas</td></tr>
+        <tr><td><b>Batata Quente</b></td><td>Sala</td><td>2, uma por grupo</td><td>Quem vencer mais partidas</td></tr>
+        <tr><td><b>Just Dance</b></td><td>Sala</td><td>1 (8 músicas nas 4 ondas)</td><td>Quem vencer mais músicas</td></tr>
+        <tr><td><b>Mímica</b></td><td>Quadra</td><td>1 (a Rodada 2 inteira)</td><td>Quem somar mais acertos</td></tr>
+        <tr><td><b>Caça aos Presentes</b></td><td>Quadra</td><td>1, com todos</td><td>Quem completar as 2 árvores primeiro</td></tr>
+      </tbody>
+    </table>
+    <div class="card small"><b style="color:#c8102e">Empate dentro de uma bateria:</b> faz uma partida rápida de desempate. No Just Dance, 4 a 4 em músicas é decidido pela maior soma de pontos do jogo. <b>Placar:</b> o monitor que explica anota o ganhador na ficha e entrega ao coordenador.</div>
+    <div class="card small"><b style="color:#c8102e">Premiação.</b> Todo mundo ganha a mesma lembrancinha. O time campeão ganha também medalha de EVA, tira a primeira foto e escolhe a música final.</div>
+    <div class="pill">Combinados com as crianças</div>
+    <div class="grid2">
+      <div class="card"><h3>Sinal da rena</h3><p>Um voluntário põe as mãos na cabeça como chifres. Todo mundo faz a rena e fica em silêncio.</p></div>
+      <div class="card"><h3>Apito</h3><p>Começa e termina cada partida e marca a troca. Ninguém começa antes do apito.</p></div>
+      <div class="card"><h3>Fila com o monitor</h3><p>Para sair de um espaço, só em fila: o monitor na frente e o auxiliar no fim. Ninguém corre no corredor.</p></div>
+      <div class="card"><h3>Todo mundo joga</h3><p>Ninguém repete antes de todos do time terem ido. Quem espera torce pelo seu time.</p></div>
+    </div>
+    <div class="warn small"><ul>
+      <li><b>Fotos:</b> nenhum rosto de criança nas redes (ECA). <b>Lanche e doces:</b> só depois de checar alergias com o abrigo.</li>
+      <li><b>Pequenos de 4 a 6 anos</b> sempre com um maior do time ao lado. <b>Contem o grupo</b> antes e depois de cada troca.</li>
+    </ul></div>
+    <div class="foot"><span>Cores: Time X vermelho, Time Y verde</span><span>Pontuação</span></div>
+  </div>
+</article></div>
+</section>
+
+<!-- ============ MÚMIA ============ -->
+<section class="tab" id="mumia" data-label="Múmia">
+<div class="fit"><article class="page">
+  <header class="hero g"><h2>Múmia do Boneco de Neve</h2><p>Rodada 1 · Quadra · um grupo por vez</p></header>
+  <div class="body">
+    <div class="meta"><span><em>Quando:</em> 0:20 (Grupo 1) e 0:36 (Grupo 2)</span><span><em>Partidas:</em> 3 por grupo</span><span><em>Material:</em> 12 rolos de papel higiênico</span></div>
+    <div class="fig"><svg viewBox="0 0 520 170" aria-label="Time X e Time Y, cada um enrolando a sua múmia"><g id="mumfig"></g></svg></div>
+    <p class="lead">Os dois times jogam <b>ao mesmo tempo</b>, em revezamento. Em cada time, uma criança vira a múmia e as outras fazem fila: <b>cada uma dá uma volta com o rolo e entrega para a próxima</b>. Ganha a partida o time que gastar o rolo primeiro.</p>
+    <div class="grid2">
+      <div class="card"><h3>Passo a passo</h3><ol class="steps">
+        <li>Cada time escolhe a sua múmia, que fica em pé, parada e com os braços junto ao corpo.</li>
+        <li>O resto do time faz fila ao lado. O primeiro da fila segura o rolo.</li>
+        <li>No apito, o primeiro dá <b>uma volta completa</b> em volta da múmia, andando e soltando o papel.</li>
+        <li>Terminou a volta, <b>entrega o rolo para o próximo</b> e vai para o fim da fila.</li>
+        <li>A fila gira até o rolo acabar. Aí o time levanta o tubo vazio e grita "Feliz Natal!".</li>
+        <li>Faz 3 partidas, trocando quem é a múmia a cada vez.</li>
+      </ol></div>
+      <div style="display:flex;flex-direction:column;gap:3.5mm">
+        <div class="score"><h3>Quem ganha</h3><p>Cada partida: o time que gastou o rolo primeiro. <b>A bateria vale 1 ponto</b> para o time que ganhar mais partidas (2 de 3).</p></div>
+        <div class="warn"><h3>Segurança</h3><ul>
+          <li><b>Rosto e pescoço nunca</b> são enrolados.</li>
+          <li>Não apertar braços nem pernas. A múmia fica em pé e parada.</li>
+          <li>A volta é andando, sem puxar o papel. Rasgou? Quem está com o rolo continua de onde parou.</li>
+        </ul></div>
+        <div class="card"><h3 class="gr">Monitores</h3><ul>
+          <li><b>Grupo 1 (0:20):</b> o monitor X explica e dá o apito. O Y confere que cada um dá só uma volta e entrega o rolo.</li>
+          <li><b>Grupo 2 (0:36):</b> o monitor Y explica, o X ajuda.</li>
+          <li>Recolham o papel num saco antes de sair da quadra.</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="foot"><span>2 rolos por partida × 3 partidas × 2 grupos = 12 rolos</span><span>Múmia</span></div>
+  </div>
+</article></div>
+</section>
+
+<!-- ============ BATATA QUENTE ============ -->
+<section class="tab" id="batata" data-label="Batata Quente">
+<div class="fit"><article class="page">
+  <header class="hero"><h2>Batata Quente do Noel</h2><p>Rodada 1 · Sala · um grupo por vez</p></header>
+  <div class="body">
+    <div class="meta"><span><em>Quando:</em> 0:20 (Grupo 2) e 0:36 (Grupo 1)</span><span><em>Partidas:</em> 2 ou 3</span><span><em>Material:</em> 1 gorro e som (Luiz)</span></div>
+    <div class="grid2" style="grid-template-columns:1.05fr 1fr">
+      <div class="fig"><svg viewBox="0 0 240 210" aria-label="Roda alternando crianças do Time X e do Time Y passando o gorro">
+        <circle cx="120" cy="108" r="78" fill="#fdf1dc" stroke="#eadfd4" stroke-dasharray="4 4"/>
+        <g id="roda"></g>
+        <text x="120" y="104" font-family="Oswald, sans-serif" font-weight="600" font-size="13" fill="#c8102e" text-anchor="middle">♪ MÚSICA ♪</text>
+        <text x="120" y="120" font-family="Nunito, sans-serif" font-weight="700" font-size="9" fill="#6d5f57" text-anchor="middle">parou, quem tem o gorro sai</text>
+      </svg></div>
+      <div style="display:flex;flex-direction:column;gap:3mm">
+        <p class="lead">Uma roda com o grupo todo, <b>alternando X e Y</b>. O gorro passa de cabeça em cabeça enquanto a música toca. Quando a música para, quem está com o gorro sai da roda.</p>
+        <div class="score"><h3>Quem ganha</h3><p>Cada partida: o time do <b>último que ficar na roda</b>. A bateria vale <b>1 ponto</b> para o time que ganhar mais partidas.</p></div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Passo a passo</h3><ol class="steps">
+        <li>Monte a roda intercalando uma criança do X e uma do Y.</li>
+        <li>O monitor que explica faz uma volta de treino junto com as crianças.</li>
+        <li>No apito, o Luiz solta a música e para em momentos diferentes, a cada 15 a 20 segundos.</li>
+        <li>Quem está com o gorro sai e senta na torcida do seu time.</li>
+        <li>Sobrou um? O time dele ganha a partida. Monta a roda de novo.</li>
+      </ol></div>
+      <div style="display:flex;flex-direction:column;gap:3.5mm">
+        <div class="card"><h3 class="gr">Monitores</h3><ul>
+          <li><b>Grupo 2 (0:20):</b> o monitor X explica, o Y ajuda.</li>
+          <li><b>Grupo 1 (0:36):</b> o monitor Y explica, o X ajuda.</li>
+          <li><b>Luiz</b> controla a música sem olhar para a roda, para não ter favorito.</li>
+        </ul></div>
+        <div class="warn"><h3>Cuidados</h3><ul>
+          <li>O gorro passa devagar, sem jogar.</li>
+          <li>Os pequenos podem ter um maior do time ao lado ajudando.</li>
+          <li>A roda fica longe da TV e do Xbox.</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="foot"><span>Sobrou tempo? Morto-Vivo até o apito da troca, sem ponto</span><span>Batata Quente</span></div>
+  </div>
+</article></div>
+</section>
+
+<!-- ============ JUST DANCE ============ -->
+<section class="tab" id="just-dance" data-label="Just Dance">
+<div class="fit"><article class="page">
+  <header class="hero g"><h2>Torneio de Just Dance</h2><p>Rodada 2 · Sala · ondas de até 8 crianças</p></header>
+  <div class="body">
+    <div class="meta"><span><em>Quando:</em> 0:55 a 1:27</span><span><em>Ondas:</em> 4, de 8 minutos</span><span><em>Músicas:</em> 2 por onda, 8 no total</span><span><em>Material:</em> Xbox 360, Kinect e a TV da Sala</span></div>
+    <div class="fig"><svg viewBox="0 0 520 180" aria-label="Dois dançarinos do Time X e dois do Time Y na frente da TV, com os próximos esperando">
+      <rect x="185" y="8" width="150" height="70" rx="6" fill="#2a1f1a"/><rect x="191" y="14" width="138" height="58" rx="3" fill="#5ab0ff"/>
+      <rect x="236" y="80" width="48" height="7" rx="3" fill="#555"/>
+      <text x="260" y="48" font-family="Oswald, sans-serif" font-weight="600" font-size="14" fill="#fff" text-anchor="middle">♪ 1 música ♪</text>
+      <g id="jdfig"></g>
+    </svg></div>
+    <p class="lead">A Sala recebe <b>no máximo 8 crianças por vez</b>: uma onda com 4 do Time X e 4 do Time Y. Em cada música dançam <b>2 de cada time</b>. Na outra música, dançam os outros 4. Depois a onda sobe para a Mímica e a próxima desce.</p>
+    <div class="grid2">
+      <div class="card"><h3>Como as ondas giram</h3><ol class="steps">
+        <li>Na volta para a quadra (0:49), o coordenador forma as 4 ondas: 1 e 2 com o Grupo 1, 3 e 4 com o Grupo 2.</li>
+        <li>O monitor de ondas chama a onda, faz a fila e desce com ela para a Sala.</li>
+        <li>Na Sala, 2 músicas: dançam 2 do X e 2 do Y, depois os outros 4.</li>
+        <li>No fim, a onda sobe primeiro com o monitor de ondas. Só depois que ela chegar à quadra, a próxima desce.</li>
+      </ol></div>
+      <div style="display:flex;flex-direction:column;gap:3.5mm">
+        <div class="score"><h3>Quem ganha</h3><p>Cada música: o time com <b>mais pontos somados</b> dos seus 2 dançarinos. Somando as 8 músicas, quem vencer mais leva <b>1 ponto</b>. Ficou 4 a 4? Ganha a maior soma.</p></div>
+        <div class="card"><h3 class="gr">Quem fica na Sala</h3><ul>
+          <li><b>Monitor X1:</b> fica na Sala a rodada toda, explica e dança junto na 1ª música de cada onda.</li>
+          <li><b>Luiz:</b> roda as músicas e diz qual time somou mais.</li>
+          <li><b>Monitor Y2:</b> monitor de ondas, leva cada onda pelo corredor.</li>
+        </ul></div>
+        <div class="card small"><b>Playlist:</b> 8 músicas curtas (2 minutos e meio), testadas antes, sem letra de conteúdo adulto.</div>
+      </div>
+    </div>
+    <div class="foot"><span>Enquanto isso, o resto das crianças faz Mímica na quadra</span><span>Just Dance</span></div>
+  </div>
+</article></div>
+</section>
+
+<!-- ============ MÍMICA ============ -->
+<section class="tab" id="mimica" data-label="Mímica">
+<div class="fit"><article class="page">
+  <header class="hero"><h2>Mímica de Natal</h2><p>Rodada 2 · Quadra · todos que não estão no Just Dance</p></header>
+  <div class="body">
+    <div class="meta"><span><em>Quando:</em> 0:55 a 1:27</span><span><em>Quem:</em> umas 21 crianças por vez</span><span><em>Material:</em> 40 cartas com desenho e cronômetro</span></div>
+    <div class="grid2" style="grid-template-columns:1.05fr 1fr">
+      <div class="fig"><svg viewBox="0 0 260 190" aria-label="Uma criança fazendo mímica na frente e os dois times sentados em fileiras">
+        <rect x="6" y="6" width="248" height="178" rx="12" fill="#e3b27a"/>
+        <g id="mimfig"></g>
+        <rect x="40" y="24" width="30" height="40" rx="4" fill="#fff" stroke="#d9d2c5"/><text x="55" y="50" font-family="Oswald, sans-serif" font-weight="600" font-size="16" fill="#c8102e" text-anchor="middle">?</text>
+      </svg></div>
+      <div style="display:flex;flex-direction:column;gap:3mm">
+        <p class="lead">Os times sentam em duas fileiras na quadra. Na vez do time, uma criança tira uma carta e imita <b>sem falar e sem fazer som</b>. O próprio time tem <b>1 minuto</b> para adivinhar.</p>
+        <div class="score"><h3>Quem ganha</h3><p>Acertou em 1 minuto, o time marca um acerto. Errou, o outro time tem <b>uma chance de roubar</b>. Os acertos somam a rodada toda, e quem tiver mais no fim leva <b>1 ponto</b>.</p></div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Passo a passo</h3><ol class="steps">
+        <li>Time X numa fileira, Time Y na outra, sentados no chão, longe da porta do corredor.</li>
+        <li>O monitor que explica faz uma mímica de exemplo para todo mundo adivinhar.</li>
+        <li>As vezes alternam: uma criança do X, uma do Y.</li>
+        <li>Quando o monitor de ondas chama, quem é da onda sai da fileira sem atrapalhar. Quem volta do Just Dance senta no fim da fileira do seu time.</li>
+        <li>Quem já foi não repete antes de todos do time irem.</li>
+      </ol></div>
+      <div style="display:flex;flex-direction:column;gap:3.5mm">
+        <div class="card"><h3 class="gr">Temas das cartas</h3><p class="small">Desenho e palavra, para quem ainda não lê: animais, profissões, esportes, coisas de Natal (rena, presente, árvore, Papai Noel), ações do dia a dia (escovar os dentes, dormir, nadar).</p></div>
+        <div class="card"><h3 class="gr">Quem fica na quadra</h3><ul>
+          <li><b>Monitor X2:</b> explica, mostra a carta só para quem vai imitar.</li>
+          <li><b>Monitor Y1:</b> cronometra 1 minuto e anota os acertos.</li>
+          <li><b>Coordenador:</b> ajuda a organizar as fileiras e controla o horário das ondas.</li>
+          <li>Os pequenos podem imitar em dupla com um maior do time.</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="foot"><span>Ao mesmo tempo, uma onda de até 8 está no Just Dance, na Sala</span><span>Mímica</span></div>
+  </div>
+</article></div>
+</section>
+
+<!-- ============ CAÇA ============ -->
+<section class="tab" id="caca" data-label="Caça aos Presentes">
+<div class="fit"><article class="page">
+  <header class="hero"><h2>Caça aos Presentes</h2><p>Grande final · Quadra · Time X contra Time Y, todos juntos</p></header>
+  <div class="body">
+    <div class="meta"><span><em>Quando:</em> 1:35</span><span><em>Quem:</em> as 29 crianças</span><span><em>Duração:</em> até 12 min</span><span><em>Material:</em> 4 árvores e 36 peças de EVA</span></div>
+    <div class="grid2" style="grid-template-columns:1.1fr 1fr">
+      <div class="fig"><svg viewBox="0 0 260 200" aria-label="Quadra com duas árvores do Time X, duas do Time Y e peças escondidas">
+        <rect x="4" y="4" width="252" height="192" rx="14" fill="#e3b27a"/>
+        <g id="arv"></g><g id="pecas"></g>
+      </svg></div>
+      <div style="display:flex;flex-direction:column;gap:3mm">
+        <p class="lead">Cada time tem <b>2 árvores</b> de EVA com o contorno de 8 enfeites e uma estrela. As peças estão escondidas pela quadra: <b>vermelhas do Time X, verdes do Time Y</b>.</p>
+        <div class="score"><h3>Quem ganha</h3><p>O time que completar <b>as suas 2 árvores primeiro</b> leva <b>1 ponto</b>. Apito de 12 minutos: ganha quem colou mais peças.</p></div>
+        <div class="card small"><b>Quem esconde:</b> o coordenador e o Luiz, às 1:27, enquanto as crianças tomam água na Sala e na Biblioteca.</div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Passo a passo</h3><ol class="steps">
+        <li>Os grupos sobem em fila (primeiro a Sala, depois a Biblioteca) e cada time fica ao lado das suas árvores.</li>
+        <li>No apito, procuram andando. Cada criança leva uma peça por vez até a árvore.</li>
+        <li>A peça vai no contorno do mesmo formato. O monitor da árvore confere.</li>
+        <li>A estrela entra por último, colocada pela criança mais nova.</li>
+        <li>Completou as duas? O time grita "Feliz Natal!" e o coordenador confere.</li>
+      </ol></div>
+      <div style="display:flex;flex-direction:column;gap:3.5mm">
+        <div class="card"><h3 class="gr">Regras</h3><ul>
+          <li>Só vale pegar peça da cor do seu time. Achou da outra cor? Deixa onde está.</li>
+          <li>Ninguém repete antes de todos do time colocarem uma peça.</li>
+          <li>Cada monitor fica numa árvore do seu time.</li>
+        </ul></div>
+        <div class="warn"><h3>Onde esconder</h3><ul>
+          <li>A quadra tem poucos esconderijos: leve cones, caixas de papelão e bambolês.</li>
+          <li>Na altura dos pequenos, nunca no alto nem perto de tomadas.</li>
+          <li>Só na quadra, nunca no corredor ou nas salas.</li>
+        </ul></div>
+      </div>
+    </div>
+    <div class="foot"><span>Depois da Caça, as árvores ficam para as fotos</span><span>Caça aos Presentes</span></div>
+  </div>
+</article></div>
+</section>
+
+<!-- ============ ABERTURA E RESERVAS ============ -->
+<section class="tab" id="abertura" data-label="Abertura e reservas">
+<div class="fit"><article class="page">
+  <header class="hero g"><h2>Abertura e reservas</h2><p>O roteiro dos primeiros 20 minutos e o que fazer se sobrar tempo</p></header>
+  <div class="body">
+    <div class="pill r">Abertura · 0:00 a 0:20 · todos na quadra</div>
+    <div class="grid2" style="grid-template-columns:52mm 1fr">
+      <div class="fig"><svg viewBox="0 0 120 130" aria-label="Criança fazendo o sinal da rena com as mãos na cabeça">
+        <ellipse cx="60" cy="124" rx="30" ry="5" fill="#cfe5d8"/>
+        <path d="M38 122 Q36 92 60 88 Q84 92 82 122Z" fill="#c8102e"/>
+        <circle cx="60" cy="68" r="17" fill="#f2c9a5"/>
+        <circle cx="54" cy="66" r="2" fill="#2a1f1a"/><circle cx="66" cy="66" r="2" fill="#2a1f1a"/><circle cx="60" cy="73" r="3.4" fill="#e23b3b"/>
+        <path d="M46 92 Q36 72 42 52" stroke="#f2c9a5" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M74 92 Q84 72 78 52" stroke="#f2c9a5" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <g stroke="#f2c9a5" stroke-width="5" stroke-linecap="round" fill="none"><path d="M42 52 L34 30"/><path d="M42 52 L44 26"/><path d="M42 52 L52 32"/><path d="M42 52 L28 42"/><path d="M78 52 L86 30"/><path d="M78 52 L76 26"/><path d="M78 52 L68 32"/><path d="M78 52 L92 42"/></g>
+      </svg></div>
+      <div class="card"><ol class="steps">
+        <li><b>Boas-vindas (3 min).</b> Na frente da quadra, o coordenador se apresenta e apresenta os monitores.</li>
+        <li><b>Combinados (3 min).</b> Ensina o sinal da rena e o apito. Treinem duas vezes.</li>
+        <li><b>Recompensas (2 min).</b> Conta que vai ter disputa X contra Y, medalha para o time campeão e lembrancinha para todo mundo.</li>
+        <li><b>Como vai ser (2 min).</b> Conta as atividades: Múmia e Batata Quente, depois Mímica e Just Dance, e a Caça no final.</li>
+        <li><b>Dança coletiva (5 min).</b> Uma música de Natal na caixa de som, com os monitores puxando a coreografia.</li>
+        <li><b>Divisão e chamada (5 min).</b> Roda, contagem alternada X e Y e fitas. Cada time se divide em Grupo 1 e Grupo 2. O monitor e o auxiliar do Grupo 2 chamam o grupo, fazem a fila e descem para a Sala.</li>
+      </ol></div>
+    </div>
+    <div class="pill">Dinâmicas de reserva · sem ponto</div>
+    <p class="muted small">Para quando uma atividade terminar antes do apito da troca, ou na pausa para água.</p>
+    <div class="grid2">
+      <div class="card"><h3>Morto-Vivo</h3><p>"Morto!" todo mundo agacha, "Vivo!" todo mundo levanta. Quem erra sai. Cada vez mais rápido.</p></div>
+      <div class="card"><h3>Dança das Cadeiras</h3><p>Cadeiras de costas umas para as outras, uma a menos que o número de crianças. A música para, todo mundo senta.</p></div>
+      <div class="card"><h3>A Rena Vai Pegar</h3><p>Pega-pega andando: quem é pego vira rena, faz os chifres e ajuda a pegar.</p></div>
+      <div class="card"><h3>Desfile de Natal</h3><p>Cada criança atravessa a "passarela" com a pose mais natalina. Todo mundo aplaude.</p></div>
+    </div>
+    <div class="pill r">Checklist do dia</div>
+    <div class="card"><div class="grid2 small">
+      <ul><li>Fitas vermelhas (Time X) e verdes (Time Y)</li><li>Adesivos com 1 e 2 para os grupos</li><li>12 rolos de papel higiênico</li><li>1 gorro de Papai Noel</li><li>40 cartas de mímica e cronômetro</li></ul>
+      <ul><li>Xbox 360 e Kinect na TV da Sala (Luiz)</li><li>Caixa de som e músicas de Natal</li><li>4 árvores e 36 peças de EVA (18 vermelhas, 18 verdes)</li><li>Cones, caixas e bambolês para esconder</li><li>Apito, fichas de placar e canetas</li></ul>
+    </div></div>
+    <div class="foot"><span>Teste o Xbox, o Kinect e as 4 músicas antes do dia</span><span>Abertura e reservas</span></div>
+  </div>
+</article></div>
+</section>
+
+</main>
+<p class="note">Desenhos e mapa feitos para este guia, a partir do croqui do espaço. Na impressão saem só as páginas A4, sem o mapa animado.</p>
+
+<script>
+{
+  const X='#d62839',Y='#1f8a4c';
+  const kid=(x,y,c,w=24)=>`<use href="#kid" x="${x}" y="${y}" width="${w}" height="${w*1.5}" style="color:${c}"/>`;
+
+  /* ---------- figuras das páginas ---------- */
+  let r='';for(let i=0;i<14;i++){const a=i/14*Math.PI*2-Math.PI/2,x=120+78*Math.cos(a)-12,y=108+78*Math.sin(a)-24;r+=kid(x,y,i%2?Y:X);if(i==0)r+=`<use href="#hat" x="${x+3}" y="${y-8}" width="18" height="15"/>`}
+  document.getElementById('roda').innerHTML=r;
+  let m='<defs><marker id="mar" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6d5f57"/></marker></defs>';
+  [['TIME X',X,20],['TIME Y',Y,270]].forEach(([n,c,bx])=>{m+=`<rect x="${bx}" y="6" width="230" height="158" rx="12" fill="${c}" opacity=".12"/><text x="${bx+115}" y="26" font-family="Oswald, sans-serif" font-weight="600" font-size="14" fill="${c}" text-anchor="middle">${n}</text>`;
+    m+=`<ellipse cx="${bx+150}" cy="${96}" rx="44" ry="22" fill="none" stroke="#6d5f57" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#mar)"/><use href="#mummy" x="${bx+130}" y="52" width="40" height="60"/>`;
+    m+=kid(bx+178,74,c,28)+`<g transform="translate(${bx+198},92)"><rect width="12" height="14" rx="3" fill="#fff" stroke="#9a8b80"/><circle cx="6" cy="7" r="2.4" fill="#d9d2c5"/></g>`;
+    [0,1,2,3].forEach(k=>m+=kid(bx+12+k*22,108,c,22));
+    m+=`<path d="M${bx+100} 120 Q${bx+150} 150 ${bx+176} 118" stroke="#6d5f57" stroke-width="2" fill="none" stroke-dasharray="4 3" marker-end="url(#mar)"/><text x="${bx+56}" y="158" font-family="Nunito, sans-serif" font-weight="800" font-size="10" fill="#6d5f57" text-anchor="middle">fila: o próximo pega o rolo</text>`});
+  document.getElementById('mumfig').innerHTML=m;
+  let j='';[X,X,Y,Y].forEach((c,i)=>{j+=kid(150+i*60,96,c,26)});[X,Y].forEach((c,i)=>{const bx=i?380:70;j+=`<rect x="${bx-4}" y="146" width="56" height="6" rx="3" fill="${c}" opacity=".5"/>`;for(let k=0;k<2;k++)j+=kid(bx+k*24,132,c,16)});j+=`<text x="260" y="172" font-family="Nunito, sans-serif" font-weight="800" font-size="11" fill="#6d5f57" text-anchor="middle">no máximo 8 na Sala: 4 dançam, 4 esperam a próxima música</text>`;
+  document.getElementById('jdfig').innerHTML=j;
+  let mm=kid(30,80,X,30);for(let k=0;k<6;k++){mm+=kid(85+k*22,54,X,18);mm+=kid(85+k*22,118,Y,18)}
+  document.getElementById('mimfig').innerHTML=mm;
+  let a='';[[18,X],[66,X],[150,Y],[198,Y]].forEach(([x,c])=>{a+=`<use href="#tree" x="${x}" y="14" width="40" height="50"/><rect x="${x+8}" y="68" width="24" height="7" rx="3.5" fill="${c}"/>`});
+  document.getElementById('arv').innerHTML=a;
+  const P=[[40,110],[90,96],[120,130],[170,104],[210,120],[66,160],[150,88],[230,96],[104,112],[188,150],[34,92],[134,170],[220,176],[70,130]];
+  document.getElementById('pecas').innerHTML=P.map(([x,y],i)=>{const c=i%2?Y:X;return i%3==0?`<circle cx="${x}" cy="${y}" r="5" fill="${c}"/>`:i%3==1?`<rect x="${x-5}" y="${y-5}" width="10" height="10" rx="2" fill="${c}"/>`:`<use href="#star" x="${x-6}" y="${y-6}" width="12" height="12" fill="${c}"/>`}).join('');
+
+  /* ---------- equipe ---------- */
+  const MOM=['Abertura','R1 · parte 1','R1 · parte 2','Volta','R2 · ondas','Água','Caça','Final'];
+  const MT=['0:00','0:20','0:36','0:49','0:55','1:27','1:35','1:50'];
+  const LOC={Q:['Quadra','#b07d00'],S:['Sala','#3a4a9f'],B:['Biblio','#7a4a2a'],C:['Corredor','#7d7468']};
+  const people=[
+    {n:'Coordenador',c:'#b07d00',w:'',cells:[['Q','apresenta'],['Q','tempo'],['Q','tempo'],['Q','placar'],['Q','hora das ondas'],['Q','esconde peças'],['Q','apita'],['Q','premia']],
+     t:[['Antes','Separa as fitas dos dois times, os adesivos de grupo e as fichas de placar.'],['Abertura','No microfone: boas-vindas, monitores, combinados, recompensas e como vai ser. Conduz a roda e a contagem X e Y.'],['Rodada 1','Controla o tempo e dá o apito. Às 0:33 puxa a troca: "Sala sobe primeiro!".'],['Volta','Anuncia o placar parcial e forma as 4 ondas do Just Dance.'],['Rodada 2','Na quadra, ajuda na Mímica e avisa a hora de cada onda: 0:55, 1:03, 1:11 e 1:19.'],['Água','Com o Luiz, prende as 4 árvores e esconde as 36 peças na quadra vazia.'],['Caça e final','Dá o apito da Caça, confere qual time completou primeiro e faz a premiação.']]},
+    {n:'Técnico',c:'#3a4a9f',w:'Luiz',cells:[['Q','som'],['S','música'],['S','música'],['S','prepara'],['S','Just Dance'],['Q','esconde peças'],['Q','fotos'],['Q','som']],
+     t:[['Antes','Monta Xbox e Kinect na TV da Sala e testa as 8 músicas. Deixa a caixa de som na quadra.'],['Abertura','Toca a música da dança coletiva.'],['Rodada 1','Na Sala, controla a música da Batata Quente nas duas partes, sem olhar para a roda.'],['Volta','Fica na Sala deixando o Just Dance pronto.'],['Rodada 2','Roda 2 músicas por onda e diz qual time somou mais em cada uma.'],['Água','Sobe e ajuda o coordenador a esconder as peças.'],['Caça e final','Tira fotos (sem rosto nas redes) e toca a música do time campeão.']]},
+    {n:'Monitor X · Grupo 1',c:X,w:'',cells:[['Q','recebe'],['Q','Múmia · explica'],['S','Batata · ajuda'],['Q','fecha a fila'],['S','Just Dance · explica'],['S','água G1'],['Q','árvore X'],['Q','time X']],
+     t:[['Abertura','Recebe as crianças do Time X no Grupo 1 e confere fitas e adesivos.'],['Rodada 1','Explica a Múmia na quadra. Na troca, fecha a fila do Grupo 1 descendo para a Sala e ajuda na Batata Quente.'],['Volta','Fecha a fila do Grupo 1 subindo para a quadra.'],['Rodada 2','Posto fixo na Sala: explica o Just Dance para cada onda e dança junto na 1ª música.'],['Água','Recebe o Grupo 1 na Sala.'],['Caça e final','Sobe na frente do Grupo 1, fica numa árvore do Time X e organiza o time na premiação.']]},
+    {n:'Monitor Y · Grupo 1',c:Y,w:'',cells:[['Q','recebe'],['Q','Múmia · ajuda'],['S','Batata · explica'],['Q','na frente'],['Q','Mímica · anota'],['S','leva G1'],['Q','árvore Y'],['Q','time Y']],
+     t:[['Abertura','Recebe as crianças do Time Y no Grupo 1.'],['Rodada 1','Ajuda na Múmia. Na troca, vai na frente do Grupo 1 descendo para a Sala e explica a Batata Quente.'],['Volta','Vai na frente do Grupo 1 subindo para a quadra.'],['Rodada 2','Na quadra, cronometra 1 minuto na Mímica e anota os acertos.'],['Água','Leva o Grupo 1 em fila para a Sala.'],['Caça e final','Fecha a fila do Grupo 1 subindo, fica numa árvore do Time Y e organiza o time na premiação.']]},
+    {n:'Monitor X · Grupo 2',c:X,w:'',cells:[['Q','chama G2'],['S','Batata · explica'],['Q','Múmia · ajuda'],['Q','água'],['Q','Mímica · explica'],['B','leva G2'],['Q','árvore X'],['Q','time X']],
+     t:[['Abertura','É o monitor da chamada: diz "Grupo 2, comigo!", vai na frente da fila e desce com o grupo para a Sala.'],['Rodada 1','Explica a Batata Quente. Na troca, fecha a fila do Grupo 2, que sobe primeiro, e ajuda na Múmia.'],['Volta','Organiza o Grupo 2 na quadra para a água.'],['Rodada 2','Na quadra, explica a Mímica e mostra a carta só para quem vai imitar.'],['Água','Leva o Grupo 2 em fila para a Biblioteca.'],['Caça e final','Sobe na frente do Grupo 2, fica numa árvore do Time X e organiza o time na premiação.']]},
+    {n:'Monitor Y · Grupo 2',c:Y,w:'',cells:[['Q','auxilia chamada'],['S','Batata · ajuda'],['Q','Múmia · explica'],['Q','água'],['C','leva as ondas'],['B','fecha a fila'],['Q','árvore Y'],['Q','time Y']],
+     t:[['Abertura','É o auxiliar da chamada: fecha a fila do Grupo 2 descendo para a Sala.'],['Rodada 1','Ajuda na Batata Quente. Na troca, vai na frente do Grupo 2 subindo primeiro e explica a Múmia.'],['Volta','Ajuda com a água na quadra.'],['Rodada 2','Monitor de ondas: chama cada onda de até 8, desce com ela para a Sala e sobe com ela no fim. A onda da Sala sobe primeiro.'],['Água','Fecha a fila do Grupo 2 até a Biblioteca.'],['Caça e final','Fecha a fila do Grupo 2 subindo, fica numa árvore do Time Y e organiza o time na premiação.']]}
+  ];
+  document.getElementById('mx').innerHTML=`<tr><th></th>${MOM.map((m,i)=>`<th>${m}<small>${MT[i]}</small></th>`).join('')}</tr>`+people.map(p=>`<tr><td class="n">${p.n}<span>${p.w?p.w:'nome: ________'}</span></td>${p.cells.map(([l,t])=>`<td style="background:${LOC[l][1]}">${LOC[l][0]}<em>${t}</em></td>`).join('')}</tr>`).join('');
+  const card=p=>`<div class="rc" style="--c:${p.c}"><div class="hd"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="${p.c}" opacity=".14"/><use href="#kid" x="8" y="4" width="24" height="36" style="color:${p.c}"/></svg><div><b>${p.n}</b><span>Nome: ${p.w?'<b style="display:inline;font:inherit;color:#2a1f1a">'+p.w+'</b>':'________________'}</span></div></div><dl>${p.t.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>`;
+  document.getElementById('roles-c').innerHTML=people.slice(0,2).map(card).join('');
+  document.getElementById('roles-m').innerHTML=people.slice(2).map(card).join('');
+
+  /* ---------- mapa animado ---------- */
+  const NS='http://www.w3.org/2000/svg';
+  const ents=document.getElementById('ents'),fxl=document.getElementById('fxl');
+  const K=[];
+  for(let i=0;i<29;i++){const team=i<15?'X':'Y',ti=team=='X'?i:i-15,g=team=='X'?(ti<8?1:2):(ti<7?1:2);K.push({id:'k'+i,type:'kid',team,g,ti})}
+  const W=[[0,1,2,3,15,16,17,18],[4,5,6,7,19,20,21],[8,9,10,11,22,23,24,25],[12,13,14,26,27,28]].map(a=>a.map(n=>'k'+n));
+  const Mn=[{id:'X1',type:'mon',team:'X',g:1},{id:'Y1',type:'mon',team:'Y',g:1},{id:'X2',type:'mon',team:'X',g:2},{id:'Y2',type:'mon',team:'Y',g:2},{id:'C',type:'coord'},{id:'L',type:'luiz'}];
+  const ALL=[...K,...Mn],E={};ALL.forEach(e=>E[e.id]=e);
+  ALL.forEach(e=>{const g=document.createElementNS(NS,'g');g.setAttribute('class','ent');let inner;
+    if(e.type=='kid')inner=`<circle r="10.5" fill="${e.team=='X'?X:Y}" stroke="#fff" stroke-width="2"/><text y="4" font-family="Nunito, sans-serif" font-weight="800" font-size="11" fill="#fff" text-anchor="middle">${e.g}</text>`;
+    else{const c=e.type=='mon'?'#6b3fa0':e.type=='coord'?'#b07d00':'#3a4a9f',lb=e.type=='mon'?e.id:e.type=='coord'?'C':'L';inner=`<rect x="-13" y="-13" width="26" height="26" rx="6" fill="${c}" stroke="${e.type=='mon'?(e.team=='X'?X:Y):'#fff'}" stroke-width="3"/><text y="4" font-family="Nunito, sans-serif" font-weight="800" font-size="11" fill="#fff" text-anchor="middle">${lb}</text>`}
+    g.innerHTML=`<g class="bob">${inner}</g><g class="bub"><rect rx="9" height="24" fill="#fff" stroke="#2a1f1a" stroke-width="1.5"/><path d="M-6 -20 L0 -12 L6 -20Z" fill="#fff" stroke="#2a1f1a" stroke-width="1.5"/><text y="-27" font-family="Nunito, sans-serif" font-weight="800" font-size="13" fill="#2a1f1a" text-anchor="middle"></text></g>`;
+    ents.appendChild(g);e.el=g});
+  const say=(id,txt)=>{const b=E[id].el.querySelector('.bub'),t=b.querySelector('text'),r=b.querySelector('rect');t.textContent=txt;const w=txt.length*7.4+18;r.setAttribute('x',-w/2);r.setAttribute('y',-46);r.setAttribute('width',w);b.classList.add('on')};
+  const hush=()=>document.querySelectorAll('.bub.on').forEach(b=>b.classList.remove('on'));
+
+  // conjuntos
+  const ids=f=>K.filter(f).map(k=>k.id);
+  const G=g=>ids(k=>k.g==g),GX=g=>ids(k=>k.g==g&&k.team=='X'),GY=g=>ids(k=>k.g==g&&k.team=='Y');
+  const XS=ids(k=>k.team=='X'),YS=ids(k=>k.team=='Y'),KIDS=K.map(k=>k.id);
+  const team=id=>E[id].team;
+  const alt=(a,b)=>{const o=[];for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i])o.push(a[i]);if(b[i])o.push(b[i])}return o};
+  // layouts: devolvem {id:[x,y]}
+  const grid=(list,x0,y0,cols,dx,dy)=>{const o={};list.forEach((id,i)=>o[id]=[x0+(i%cols)*dx,y0+Math.floor(i/cols)*dy]);return o};
+  const ring=(list,cx,cy,r)=>{const o={};list.forEach((id,i)=>{const a=-Math.PI/2+i/list.length*Math.PI*2;o[id]=[cx+r*Math.cos(a),cy+r*Math.sin(a)]});return o};
+  const row=(list,cx,y,dx=30)=>{const o={};list.forEach((id,i)=>o[id]=[cx+(i-(list.length-1)/2)*dx,y]);return o};
+  const line=(list,x0,y,dx)=>{const o={};list.forEach((id,i)=>o[id]=[x0+i*dx,y]);return o};
+  const A=(...m)=>Object.assign({},...m);
+  const LAY={
+    rows:()=>grid(KIDS,178,150,10,54,44),
+    front:()=>({X1:[330,112],Y1:[372,112],X2:[468,112],Y2:[510,112],C:[420,72]}),
+    split:()=>A(grid(G(1),130,150,5,32,36),grid(G(2),580,150,5,32,36),{X1:[150,112],Y1:[260,112],X2:[600,112],Y2:[710,112],C:[420,200],L:[740,300]}),
+    mumia:(g,ex,au)=>{const x=GX(g),y=GY(g),col=(l,cx)=>{const o={};l.forEach((id,i)=>o[id]=[cx,130+i*27]);return o};return A({[x[0]]:[290,205]},col(x.slice(1),180),{[y[0]]:[550,205]},col(y.slice(1),660),{[ex]:[420,150],[au]:[420,262]})},
+    batata:(g,ex,au)=>A(ring(alt(GX(g),GY(g)),196,536,54),{[ex]:[196,536],[au]:[322,596]}),
+    waitQ:(g,lead,tail)=>A({[lead]:[470,300]},grid(G(g),500,288,9,26,24),{[tail]:[740,300]}),
+    mim:(inQ)=>{const x=inQ.filter(i=>team(i)=='X'),y=inQ.filter(i=>team(i)=='Y');return A(row(x,420,232,32),row(y,420,284,32))},
+    jd:(w)=>{const x=w.filter(i=>team(i)=='X'),y=w.filter(i=>team(i)=='Y');return A({[x[0]]:[96,488],[x[1]]:[96,514],[y[0]]:[96,558],[y[1]]:[96,584]},line(x.slice(2),160,494,26),line(y.slice(2),160,582,26))},
+    queue:(w)=>line(w,446,318,24),
+    salaSeat:(list)=>grid(list,90,496,6,40,34),
+    bibSeat:(list)=>grid(list,450,540,7,34,40),
+    caca:()=>{let s=11;const r=()=>{s=(s*9301+49297)%233280;return s/233280};const o={};KIDS.forEach(id=>{o[id]=team(id)=='X'?[110+r()*270,150+r()*160]:[460+r()*270,150+r()*160]});return A(o,{X1:[120,130],X2:[190,130],Y1:[650,130],Y2:[720,130],C:[420,200]})},
+    final:()=>A(grid(XS,140,150,5,40,40),grid(YS,540,150,5,40,40),{X1:[330,112],X2:[372,112],Y1:[468,112],Y2:[510,112],C:[420,72],L:[620,112]})
+  };
+  const inSala=w=>new Set(w);
+  const mimAll=(exclude)=>LAY.mim(KIDS.filter(i=>!exclude.includes(i)));
+
+  // passos: beats com trilhas {ids,to,line?,tour?}
+  const T=(list,to,o={})=>({list,to,...o});
+  const ondaStep=(n)=>{const prev=W[n-1],cur=W[n],out=[...cur];
+    return {t:['0:55','1:03','1:11','1:19'][n],n:'Onda '+(n+1),title:`Just Dance: onda ${n+1}`,lab:{Q:'Mímica · X contra Y',S:`Just Dance · onda ${n+1}`},
+      text:n==0?'O resto da turma senta em duas fileiras para a Mímica. O X1 desce para a Sala, e o monitor de ondas (Y2) chama a onda 1, com 4 do X e 4 do Y.':`A onda ${n} termina e sobe primeiro com o Y2. Só depois que ela chega à quadra, a onda ${n+1} desce. Nunca tem mais de 8 crianças na Sala.`,
+      beats:n==0?[
+        {li:'A turma senta em fileiras para a Mímica. O X1 desce para a Sala',tr:[T(KIDS.filter(i=>!cur.includes(i)),()=>mimAll(cur)),T(cur,()=>LAY.queue(cur)),T(['X1'],()=>({X1:[300,536]})),T(['X2','Y1','C'],()=>({X2:[420,168],Y1:[560,168],C:[690,168]})),T(['Y2'],()=>({Y2:[420,318]}))],say:{X2:'Mímica: X contra Y!'}},
+        {li:'Y2: "Onda 1, comigo!" e desce com 8 crianças',tr:[T(['Y2',...cur],()=>A(LAY.jd(cur),{Y2:[336,510]}),{line:1})],say:{Y2:'Onda 1, comigo!'}}
+      ]:[
+        {li:`A onda ${n+1} se prepara na porta do corredor`,tr:[T(cur,()=>LAY.queue(cur))],say:{C:`Onda ${n+1}, preparar!`}},
+        {li:`A onda ${n} sobe primeiro com o Y2`,tr:[T(['Y2',...prev],()=>A(mimAll(cur),{Y2:[420,340]}),{line:1})],say:{Y2:`Onda ${n}, subindo!`}},
+        {li:`A onda ${n+1} desce com o Y2`,tr:[T(['Y2',...cur],()=>A(LAY.jd(cur),{Y2:[336,510]}),{line:1}),T(KIDS.filter(i=>!cur.includes(i)),()=>mimAll(cur))],say:{Y2:`Onda ${n+1}, comigo!`}}
+      ],fx:{dance:cur,mim:KIDS.filter(i=>!cur.includes(i))}}};
+  const STEPS=[
+    {t:'0:00',n:'Abertura',title:'Todo mundo na quadra',lab:{Q:'Abertura · todos'},text:'As crianças chegam pelo corredor e sentam de frente para quem apresenta. O coordenador apresenta os monitores, os combinados, as recompensas e como vai ser a festa.',
+     beats:[{li:'As crianças chegam e sentam',tr:[T(KIDS,LAY.rows,{line:1,stag:70}),T(['X1','Y1','X2','Y2','C','L'],()=>A(LAY.front(),{L:[620,112]}))]},{li:'O coordenador dá as boas-vindas',tr:[],say:{C:'Bem-vindos!'}}]},
+    {t:'0:15',n:'Divisão',title:'Roda, times e grupos',lab:{Q:'Divisão na roda'},text:'Todos fazem uma roda e contam alternado: uma criança para o Time X, a próxima para o Time Y. Depois cada time se divide ao meio e os grupos se juntam com os seus monitores.',
+     beats:[{li:'Roda: uma para o X, a próxima para o Y',tr:[T(alt(XS,YS),()=>ring(alt(XS,YS),420,196,118)),T(['C'],()=>({C:[420,196]}))],say:{C:'Um X, um Y!'}},
+            {li:'Grupo 1 na esquerda, Grupo 2 na direita, cada um com 2 monitores',tr:[T([...KIDS,'X1','Y1','X2','Y2','C','L'],LAY.split)],say:{X1:'Grupo 1!',X2:'Grupo 2!'}}]},
+    {t:'0:18',n:'Chamada',title:'O Grupo 2 é chamado para a Sala',lab:{Q:'Múmia · Grupo 1',S:'Batata Quente · Grupo 2'},text:'O monitor X2 e o auxiliar Y2 chamam o Grupo 2 e vão até a porta do corredor. As crianças fazem fila entre os dois e descem juntas para a Sala. O Grupo 1 vai para as estações da Múmia.',
+     beats:[{li:'Monitor X2 e auxiliar Y2 chamam o Grupo 2',tr:[T(['X2','Y2'],()=>({X2:[388,318],Y2:[760,300]}))],say:{X2:'Grupo 2, comigo!',Y2:'Fila aqui atrás!'}},
+            {li:'O Grupo 2 faz fila na porta do corredor',tr:[T(G(2),()=>line(G(2),412,318,24))]},
+            {li:'A fila desce: X2 na frente, Y2 no fim. O Grupo 1 vai para a Múmia',tr:[T(['X2',...G(2),'Y2'],()=>LAY.batata(2,'X2','Y2'),{line:1}),T([...G(1),'X1','Y1'],()=>LAY.mumia(1,'X1','Y1')),T(['L'],()=>({L:[62,598]})),T(['C'],()=>({C:[470,318]}))]}],
+     fx:{mum:1,batata:2}},
+    {t:'0:20',n:'Rodada 1 · parte 1',title:'Múmia na quadra, Batata Quente na Sala',lab:{Q:'Múmia · Grupo 1',S:'Batata Quente · Grupo 2'},text:'Na quadra, cada time faz fila ao lado da sua múmia: cada criança dá uma volta com o rolo, entrega para a próxima e vai para o fim da fila. X1 explica e Y1 ajuda. Na Sala, o gorro passa na roda: X2 explica, Y2 ajuda e o Luiz para a música.',beats:[{li:'X1 explica a Múmia, X2 explica a Batata Quente',tr:[],say:{X1:'Enrola do ombro pra baixo!',X2:'Passa o gorro!'}}],fx:{mum:1,batata:2}},
+    {t:'0:33',n:'Troca',title:'A Sala sobe primeiro',lab:{Q:'Múmia · Grupo 2',S:'Batata Quente · Grupo 1'},text:'Primeiro o Grupo 2 sai da Sala em fila e sobe para a quadra. Só quando ele chega, o Grupo 1 desce para a Sala. Ninguém se cruza no corredor.',
+     beats:[{li:'1º: o Grupo 2 sobe da Sala para a quadra (Y2 na frente, X2 no fim)',tr:[T(['Y2',...G(2),'X2'],()=>LAY.waitQ(2,'Y2','X2'),{line:1}),T([...G(1),'X1','Y1'],()=>A(grid(G(1),120,150,5,32,36),{X1:[140,112],Y1:[250,112]}))],say:{C:'Troca! Sala sobe primeiro',Y2:'Grupo 2, subindo!'}},
+            {li:'2º: o Grupo 1 desce para a Sala (Y1 na frente, X1 no fim)',tr:[T(['Y1',...G(1),'X1'],()=>LAY.batata(1,'Y1','X1'),{line:1})],say:{Y1:'Grupo 1, comigo!'}},
+            {li:'3º: o Grupo 2 vai para as estações da Múmia',tr:[T([...G(2),'Y2','X2'],()=>LAY.mumia(2,'Y2','X2'))]}],
+     fx:{mum:2,batata:1}},
+    {t:'0:36',n:'Rodada 1 · parte 2',title:'Os grupos trocaram de atividade',lab:{Q:'Múmia · Grupo 2',S:'Batata Quente · Grupo 1'},text:'Agora o Grupo 2 faz a Múmia, com o Y2 explicando, e o Grupo 1 joga Batata Quente, com o Y1 explicando.',beats:[{li:'Y2 explica a Múmia, Y1 explica a Batata Quente',tr:[],say:{Y2:'Valendo!',Y1:'Passa o gorro!'}}],fx:{mum:2,batata:1}},
+    {t:'0:49',n:'Volta e água',title:'Todos na quadra',lab:{Q:'Água e placar parcial'},text:'O Grupo 1 sobe da Sala em fila e todo mundo se junta na quadra. O coordenador anuncia o placar parcial e forma as 4 ondas do Just Dance.',
+     beats:[{li:'O Grupo 1 sobe da Sala (Y1 na frente, X1 no fim)',tr:[T(['Y1',...G(1),'X1'],()=>A(LAY.rows(),LAY.front()),{line:1}),T([...G(2),'X2','Y2','C'],()=>A(LAY.rows(),LAY.front()))]},
+            {li:'Placar parcial e formação das ondas',tr:[],say:{C:'Placar parcial!'}}]},
+    ondaStep(0),ondaStep(1),ondaStep(2),ondaStep(3),
+    {t:'1:27',n:'Água e peças',title:'Água fora da quadra, peças escondidas',lab:{Q:'Escondendo as peças',S:'Água · Grupo 1',B:'Água · Grupo 2'},text:'A última onda sobe. O Grupo 2 desce para a Biblioteca e o Grupo 1 para a Sala, onde o X1 já está. Com a quadra vazia, o coordenador e o Luiz prendem as árvores e escondem as peças.',
+     beats:[{li:'A onda 4 sobe com o Y2',tr:[T(['Y2',...W[3]],()=>A(mimAll([]),{Y2:[420,340]}),{line:1})],say:{Y2:'Onda 4, subindo!'}},
+            {li:'O Grupo 2 desce para a Biblioteca (X2 na frente, Y2 no fim)',tr:[T(['X2',...G(2),'Y2'],()=>A(LAY.bibSeat(G(2)),{X2:[440,580],Y2:[690,600]}),{line:1})],say:{X2:'Grupo 2, comigo!'}},
+            {li:'O Grupo 1 desce para a Sala com o Y1. O Luiz sobe',tr:[T(['Y1',...G(1)],()=>A(LAY.salaSeat(G(1)),{Y1:[320,596]}),{line:1}),T(['L'],()=>({L:[700,300]}))],say:{Y1:'Grupo 1, comigo!'}},
+            {li:'Coordenador e Luiz escondem as peças na quadra',tr:[T(['C'],()=>({C:[700,140]}),{tour:[[150,130],[240,300],[380,140],[520,300],[700,140]]}),T(['L'],()=>({L:[150,300]}),{tour:[[620,140],[480,300],[300,140],[150,300]]})],pieces:'show'}]},
+    {t:'1:35',n:'Caça',title:'Grande final: Caça aos Presentes',lab:{Q:'Caça aos Presentes'},text:'Os grupos sobem em fila, primeiro a Sala e depois a Biblioteca. O Time X procura as peças vermelhas e o Time Y as verdes. Cada monitor fica numa árvore do seu time.',
+     beats:[{li:'O Grupo 1 sobe da Sala',tr:[T(['X1',...G(1),'Y1'],()=>{const c=LAY.caca();const o={X1:c.X1,Y1:c.Y1};G(1).forEach(i=>o[i]=c[i]);return o},{line:1})]},
+            {li:'O Grupo 2 sobe da Biblioteca',tr:[T(['X2',...G(2),'Y2'],()=>{const c=LAY.caca();const o={X2:c.X2,Y2:c.Y2};G(2).forEach(i=>o[i]=c[i]);return o},{line:1}),T(['C','L'],()=>({C:[420,200],L:[760,300]}))]},
+            {li:'Valendo! Cada time completa as suas 2 árvores',tr:[],say:{C:'Valendo!'}}],fx:{caca:1}},
+    {t:'1:50',n:'Encerramento',title:'Placar final e premiação',lab:{Q:'Premiação'},text:'Cada time senta do seu lado. O coordenador anuncia o campeão, entrega as medalhas e todo mundo ganha a lembrancinha.',
+     beats:[{li:'Cada time senta do seu lado',tr:[T([...KIDS,'X1','X2','Y1','Y2','C','L'],LAY.final)]},{li:'Anúncio do time campeão',tr:[],say:{C:'Parabéns, campeões!'}}]}
+  ];
+
+  // posição inicial: na fila do corredor
+  const INIT=A(grid(KIDS,378,360,2,20,16),LAY.front(),{L:[62,598]});
+  const BEFORE=[],AFTER=[];{let P=A(INIT);STEPS.forEach((s,i)=>{BEFORE[i]=A(P);s.beats.forEach(b=>b.tr.forEach(t=>Object.assign(P,t.to(P))));AFTER[i]=A(P)})}
+
+  // ambientes: realce e placas
+  const ENV={Q:{r:[70,40,700,300],lx:420,ly:22,c:'#b07d00'},S:{r:[36,462,324,148],lx:198,ly:446,c:'#3a4a9f'},B:{r:[416,512,294,98],lx:563,ly:496,c:'#7a4a2a'}};
+  document.getElementById('hl').innerHTML=Object.entries(ENV).map(([k,e])=>`<rect id="hl${k}" x="${e.r[0]-4}" y="${e.r[1]-4}" width="${e.r[2]+8}" height="${e.r[3]+8}" rx="20" fill="none" stroke="#f2b705" stroke-width="7" opacity="0"/>`).join('');
+  const labels=document.getElementById('labels');
+  labels.innerHTML=Object.entries(ENV).map(([k,e])=>`<g id="lab${k}" class="envlab" opacity="0"><rect height="30" rx="15" fill="${e.c}" stroke="#fff" stroke-width="2.5"/><text x="${e.lx}" y="${e.ly+5}" font-family="Oswald, sans-serif" font-weight="600" font-size="17" fill="#fff" text-anchor="middle"></text></g>`).join('');
+  const setLabels=lab=>Object.keys(ENV).forEach(k=>{const g=document.getElementById('lab'+k),t=g.querySelector('text'),r=g.querySelector('rect'),txt=(lab||{})[k];document.getElementById('hl'+k).setAttribute('opacity',txt?.9:0);
+    if(!txt){g.setAttribute('opacity',0);return}t.textContent=txt.toUpperCase();const w=txt.length*9.6+34;r.setAttribute('x',ENV[k].lx-w/2);r.setAttribute('y',ENV[k].ly-15);r.setAttribute('width',w);g.setAttribute('opacity',1)});
+
+  // árvores e peças
+  const treesG=document.getElementById('trees'),TP=[[100,X],[170,X],[630,Y],[700,Y]];
+  treesG.innerHTML=TP.map(([x,c],i)=>`<g><use href="#tree" x="${x}" y="44" width="40" height="50"/><rect x="${x+8}" y="95" width="24" height="6" rx="3" fill="${c}"/><g class="orn" data-t="${i}">${[[20,17],[15,27],[25,27],[12,35],[20,35],[28,35],[16,21],[24,21],[20,4]].map(([dx,dy])=>`<circle cx="${x+dx*1}" cy="${44+dy*1.25}" r="3.2" fill="${c}" stroke="#fff" opacity="0"/>`).join('')}</g></g>`).join('');
+  const piecesG=document.getElementById('pieces');{let s=5;const r=()=>{s=(s*9301+49297)%233280;return s/233280};let h='';for(let i=0;i<36;i++){const x=100+r()*640,y=120+r()*195;h+=`<rect x="${x-5}" y="${y-5}" width="10" height="10" rx="2" fill="${i%2?Y:X}" stroke="#fff" stroke-width="1.5" opacity="0"/>`}piecesG.innerHTML=h}
+  const PIE=[...piecesG.children],ORN=[...treesG.querySelectorAll('.orn circle')];
+  const setScene=i=>{treesG.style.opacity=i>=12?1:0;PIE.forEach(p=>p.setAttribute('opacity',i==12?1:0));ORN.forEach(o=>o.setAttribute('opacity',i>=13?1:0))};
+  treesG.style.transition='opacity .6s';
+
+  // movimento
+  const room=([x,y])=>y<345?'Q':(x>=356&&x<=420)?'C':x<356?'S':'B';
+  const portal={Q:[388,336],S:[352,536],B:[422,566]};
+  const route=(a,b)=>{const ra=room(a),rb=room(b),p=[a];if(ra!=rb){if(ra!='C'){p.push(portal[ra]);p.push([388,ra=='Q'?354:portal[ra][1]])}if(rb!='C'){p.push([388,rb=='Q'?354:portal[rb][1]]);p.push(portal[rb])}}p.push(b);return p};
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SPEED=210;let anims=[],timers=[],fxT=[],cur=-1,playing=false;
+  const tf=p=>`translate(${p[0]}px,${p[1]}px)`;
+  const POS={};const place=(id,p)=>{POS[id]=p;E[id].el.style.transform=tf(p)};
+  const animPath=(id,pts,delay)=>{let d=0;for(let k=1;k<pts.length;k++)d+=Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]);if(d<1)return delay;
+    const dur=Math.max(300,d/SPEED*1000);let acc=0;const kf=pts.map((p,k)=>{if(k)acc+=Math.hypot(p[0]-pts[k-1][0],p[1]-pts[k-1][1]);return{transform:tf(p),offset:acc/d}});
+    const an=E[id].el.animate(kf,{duration:dur,delay,easing:'linear',fill:'forwards'});anims.push(an);const end=pts[pts.length-1];
+    an.onfinish=()=>{E[id].el.style.transform=tf(end);an.cancel()};return delay+dur};
+  const clearAll=()=>{anims.forEach(a=>a.cancel());anims=[];timers.forEach(clearTimeout);timers=[];fxT.forEach(clearInterval);fxT=[];fxl.innerHTML='';
+    ALL.forEach(e=>e.el.classList.remove('dance','wrap','mum'));hush()};
+  const later=(ms,f)=>timers.push(setTimeout(f,ms));
+  const capList=document.getElementById('capList');
+
+  // efeitos de atividade
+  const fxStart=(s,i)=>{const f=s.fx||{};const P=AFTER[i];
+    if(f.mum){const g=f.mum;[[GX(g)[0],GX(g).slice(1),X],[GY(g)[0],GY(g).slice(1),Y]].forEach(([mid,q,c])=>{E[mid].el.classList.add('mum');const m=P[mid];
+        const rings=document.createElementNS(NS,'g');fxl.appendChild(rings);
+        const roll=document.createElementNS(NS,'g');roll.innerHTML=`<rect x="-6" y="-7" width="12" height="14" rx="3" fill="#fff" stroke="#9a8b80" stroke-width="1.5"/><circle r="2.4" fill="#d9d2c5"/>`;fxl.appendChild(roll);
+        const off=(p)=>[p[0]+11,p[1]-11];let k=0,lap=0;roll.style.transform=tf(off(P[q[0]]));
+        const turn=()=>{const id=q[k%q.length],nx=q[(k+1)%q.length],b=P[id],side=m[0]<420?-1:1,start=[m[0]-34*side,m[1]];
+          const orbit=[];for(let a=0;a<=12;a++){const t=Math.PI+(side<0?0:Math.PI)+a/12*Math.PI*2;orbit.push([m[0]+34*Math.cos(t),m[1]+34*Math.sin(t)])}
+          const pts=[b,start,...orbit,start,b],n=pts.length-1;const kf=pts.map((p,j)=>({transform:tf(p),offset:j/n}));
+          anims.push(E[id].el.animate(kf,{duration:2300,easing:'linear'}));
+          anims.push(roll.animate([...pts.map((p,j)=>({transform:tf(off(p)),offset:j/n*0.88})),{transform:tf(off(P[nx])),offset:1}],{duration:2600,easing:'linear',fill:'forwards'}));
+          say(id,'1 volta!');later(1900,()=>E[id].el.querySelector('.bub').classList.remove('on'));
+          later(1500,()=>{if(lap<9){lap++;rings.insertAdjacentHTML('beforeend',`<circle cx="${m[0]}" cy="${m[1]}" r="${11+lap*1.7}" fill="none" stroke="#fff" stroke-width="1.6" opacity=".95"/>`)}});
+          later(2650,()=>{roll.style.transform=tf(off(P[nx]))});k++};
+        turn();fxT.push(setInterval(turn,2900))})}
+    if(f.batata){const ringIds=alt(GX(f.batata),GY(f.batata));const hat=document.createElementNS(NS,'use');hat.setAttribute('href','#hat');hat.setAttribute('width',22);hat.setAttribute('height',19);fxl.appendChild(hat);
+      const note=document.createElementNS(NS,'text');note.setAttribute('x',300);note.setAttribute('y',500);note.setAttribute('font-size',22);note.setAttribute('fill','#3a4a9f');note.textContent='♪ ♫';fxl.appendChild(note);
+      let k=0;const mv=()=>{const p=P[ringIds[k%ringIds.length]];hat.setAttribute('x',p[0]-11);hat.setAttribute('y',p[1]-26);k++};mv();fxT.push(setInterval(mv,420))}
+    if(f.dance){const d=f.dance;const x=d.filter(i=>team(i)=='X'),y=d.filter(i=>team(i)=='Y');[x[0],x[1],y[0],y[1]].forEach(id=>id&&E[id].el.classList.add('dance'));
+      const note=document.createElementNS(NS,'text');note.setAttribute('x',70);note.setAttribute('y',480);note.setAttribute('font-size',22);note.setAttribute('fill','#3a4a9f');note.textContent='♪ ♫ ♪';fxl.appendChild(note)}
+    if(f.mim){const q=alt(f.mim.filter(i=>team(i)=='X'),f.mim.filter(i=>team(i)=='Y'));let k=0;
+      const act=()=>{const id=q[k++%q.length],b=P[id];if(!b)return;const an=E[id].el.animate([{transform:tf(b)},{transform:tf([420,196]),offset:.2},{transform:tf([420,196]),offset:.8},{transform:tf(b)}],{duration:2300,easing:'ease-in-out'});anims.push(an);say(id,'?');later(2100,()=>E[id].el.querySelector('.bub').classList.remove('on'))};
+      act();fxT.push(setInterval(act,2600))}
+    if(f.caca){let s=3;const r=()=>{s=(s*9301+49297)%233280;return s/233280};
+      const wander=()=>KIDS.forEach(id=>{const b=P[id],t=[Math.min(740,Math.max(100,b[0]+(r()-.5)*140)),Math.min(315,Math.max(120,b[1]+(r()-.5)*120))];const an=E[id].el.animate([{transform:tf(b)},{transform:tf(t)},{transform:tf(b)}],{duration:2400,easing:'ease-in-out'});anims.push(an)});
+      wander();fxT.push(setInterval(wander,2500));let n=0;fxT.push(setInterval(()=>{if(n<PIE.length){PIE[n].setAttribute('opacity',0);const o=ORN.filter(c=>c.getAttribute('opacity')=='0');if(o.length)o[Math.floor(r()*o.length)].setAttribute('opacity',1);n++}},170))}
+  };
+
+  const go=(i)=>{if(i<0||i>=STEPS.length)return;clearAll();cur=i;const s=STEPS[i];
+    ALL.forEach(e=>place(e.id,BEFORE[i][e.id]||INIT[e.id]));setScene(i);setLabels(s.lab);
+    document.getElementById('capWhen').textContent=s.t;document.getElementById('capTitle').textContent=s.n+' · '+s.title;document.getElementById('capText').textContent=s.text;
+    capList.innerHTML=s.beats.map(b=>`<li>${b.li}</li>`).join('');const lis=[...capList.children];
+    nav.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-current',k==i));
+    nav.children[i].scrollIntoView({block:'nearest',inline:'nearest'});
+    if(reduce){ALL.forEach(e=>place(e.id,AFTER[i][e.id]||POS[e.id]));lis.forEach(l=>l.classList.add('done'));if(i==11){treesG.style.opacity=1;PIE.forEach(p=>p.setAttribute('opacity',1))}return}
+    let t=150;const S=A(BEFORE[i]);
+    s.beats.forEach((b,bi)=>{const t0=t;later(t0,()=>{lis.forEach((l,k)=>{l.classList.toggle('now',k==bi);l.classList.toggle('done',k<bi)});hush();Object.entries(b.say||{}).forEach(([id,tx])=>say(id,tx));
+        if(b.pieces=='show'){treesG.style.opacity=1;PIE.forEach((p,k)=>later(k*90,()=>p.setAttribute('opacity',1)))}});
+      let end=t0+(b.say?900:0);
+      b.tr.forEach(tr=>{const tg=tr.to(S),stag=tr.line?(tr.stag||170):40;tr.list.forEach((id,k)=>{if(!tg[id])return;const from=S[id]||INIT[id];const pts=tr.tour?[from,...tr.tour]:route(from,tg[id]);if(tr.tour)pts.push(tg[id]);
+        const e2=animPath(id,pts,t0+(b.say?500:0)+k*stag);end=Math.max(end,e2);S[id]=tg[id]})});
+      t=end+(b.tr.length?450:1400)});
+    later(t,()=>{lis.forEach(l=>{l.classList.remove('now');l.classList.add('done')});ALL.forEach(e=>{const p=AFTER[i][e.id];if(p)place(e.id,p)});fxStart(s,i);
+      if(playing)later(s.fx?5200:2200,()=>{if(cur<STEPS.length-1)go(cur+1);else stopPlay()})})};
+  const nav=document.getElementById('stepnav');
+  nav.innerHTML=STEPS.map((s,i)=>`<button type="button" data-i="${i}"><small>${s.t}</small>${s.n}</button>`).join('');
+  const playBtn=document.getElementById('play');
+  const stopPlay=()=>{playing=false;playBtn.textContent='▶ Ver tudo'};
+  nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b){stopPlay();go(+b.dataset.i)}});
+  document.getElementById('prev').onclick=()=>{stopPlay();go(cur-1)};
+  document.getElementById('next').onclick=()=>{stopPlay();go(cur+1)};
+  document.getElementById('again').onclick=()=>{stopPlay();go(cur)};
+  playBtn.onclick=()=>{if(playing){stopPlay();return}playing=true;playBtn.textContent='❚❚ Pausar';go(0)};
+  document.querySelector('.live').addEventListener('keydown',e=>{if(e.target.closest('.steps-nav,.ctl')&&(e.key=='ArrowRight'||e.key=='ArrowLeft')){stopPlay();go(cur+(e.key=='ArrowRight'?1:-1))}});
+  go(0);
+
+  /* ---------- abas ---------- */
+  const tabs=[...document.querySelectorAll('.tab')],bar=document.getElementById('tabs');
+  bar.innerHTML=tabs.map(t=>`<button role="tab" data-id="${t.id}" aria-selected="false">${t.dataset.label}</button>`).join('');
+  const fits=[...document.querySelectorAll('.fit')];
+  const fit=()=>{for(const f of fits){const s=f.firstElementChild;if(!f.offsetParent)continue;const k=Math.min(1,f.clientWidth/s.offsetWidth);s.style.transform=`scale(${k})`;f.style.height=s.offsetHeight*k+'px'}};
+  const show=id=>{if(!tabs.some(t=>t.id==id))id=tabs[0].id;tabs.forEach(t=>t.classList.toggle('on',t.id==id));bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id==id));fit()};
+  bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(location.hash!=='#'+b.dataset.id)location.hash=b.dataset.id;else show(b.dataset.id);scrollTo({top:0})});
+  bar.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;const bs=[...bar.children],i=bs.indexOf(document.activeElement);if(i<0)return;const n=bs[(i+(e.key=='ArrowRight'?1:bs.length-1))%bs.length];n.focus();n.click()});
+  addEventListener('hashchange',()=>show(location.hash.slice(1)));
+  const ro=new ResizeObserver(fit);ro.observe(document.querySelector('.wrap'));
+  addEventListener('beforeprint',()=>fits.forEach(f=>f.firstElementChild.style.transform='none'));
+  addEventListener('afterprint',fit);
+  show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
